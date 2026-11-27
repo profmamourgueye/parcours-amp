@@ -1,0 +1,1485 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7A2C5B">
+<meta name="description" content="Suivi personnel du parcours d’assistance médicale à la procréation : bilan, tentatives, injections, rappels, équipe.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Parcours AMP">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}</style>
+<title>Mon Parcours AMP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap">
+<style>
+/* Même structure que l'app de cancérologie : une colonne, onglets en bas. Teinte prune pour la distinguer. */
+:root{
+  --bg:#F7F2F5; --surface:#FFFFFF; --surface-2:#F1E6EC; --ink:#2E1A26; --muted:#6B5463; --line:#E6D7E0;
+  --brand:#7A2C5B; --brand-ink:#FFFFFF; --brand-soft:#F4DEEA; --accent:#B4680F; --accent-soft:#FBEDD9;
+  --danger:#B3261E; --danger-soft:#FCE4E1; --ok:#1E7A46; --ok-soft:#DDF1E5; --wa:#128C4A;
+  --t-induction:#8A6A12; --t-iiu:#2462A8; --t-fiv:#7A2C5B; --t-icsi:#6D45A8; --t-tec:#1F7F86; --t-don:#C2621B; --t-autre:#5E6B68;
+  --f-display:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible","Segoe UI",Roboto,system-ui,sans-serif;
+  --r:14px; --shadow:0 1px 2px rgba(46,26,38,.06),0 4px 14px rgba(46,26,38,.06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#160D12; --surface:#21151C; --surface-2:#2B1C25; --ink:#F2E7ED; --muted:#B9A3B0; --line:#3E2B36;
+  --brand:#E79BC7; --brand-ink:#2A0E1F; --brand-soft:#45213A; --accent:#F0B54A; --accent-soft:#3A2D12;
+  --danger:#FF8A7E; --danger-soft:#3D1B18; --ok:#6FD39A; --ok-soft:#163626; --wa:#3BC777;
+  --t-induction:#E0C064; --t-iiu:#7FB2F0; --t-fiv:#E79BC7; --t-icsi:#B496E8; --t-tec:#6CCFD6; --t-don:#F0A066; --t-autre:#A5B3AF;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#160D12; --surface:#21151C; --surface-2:#2B1C25; --ink:#F2E7ED; --muted:#B9A3B0; --line:#3E2B36;
+  --brand:#E79BC7; --brand-ink:#2A0E1F; --brand-soft:#45213A; --accent:#F0B54A; --accent-soft:#3A2D12;
+  --danger:#FF8A7E; --danger-soft:#3D1B18; --ok:#6FD39A; --ok-soft:#163626; --wa:#3BC777;
+  --t-induction:#E0C064; --t-iiu:#7FB2F0; --t-fiv:#E79BC7; --t-icsi:#B496E8; --t-tec:#6CCFD6; --t-don:#F0A066; --t-autre:#A5B3AF;
+  --shadow:0 1px 2px rgba(0,0,0,.3); color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0}
+h1{font-size:1.45rem;font-weight:700}
+h2{font-size:1.25rem;font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0}
+a{color:var(--brand)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--brand)}
+
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:var(--brand-ink);
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.topbar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.brandmark{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brandmark svg{flex:none}
+.brandmark b{font-family:var(--f-display);font-size:1.1rem;font-weight:700;display:block;line-height:1.1}
+.brandmark small{display:block;font-size:.8rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{background:transparent;border:1.5px solid currentColor;color:inherit;border-radius:999px;min-height:40px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.9rem;font-weight:700;text-decoration:none}
+
+main{max-width:720px;margin:0 auto;padding-block:16px calc(96px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{display:flex;flex-direction:column;gap:16px}
+.view-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.view-head p{color:var(--muted);font-size:.95rem}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;min-width:0}
+.card.flat{box-shadow:none}
+.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.label{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none;font-size:.95rem}
+.btn:hover{border-color:var(--brand)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:var(--surface)}
+.btn-wa{background:var(--wa);border-color:var(--wa);color:var(--surface)}
+.btn-ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.btn-ghost{background:transparent}
+.btn-sm{min-height:38px;padding:0 12px;font-size:.88rem;border-radius:10px}
+.btn svg{flex:none}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grow{flex:1}
+
+.urgent{background:var(--danger-soft);border:1.5px solid var(--danger);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+.urgent h2{color:var(--danger);font-size:1.1rem}
+.urgent ul{margin:0;padding-left:1.2em}
+.urgent li{margin:2px 0}
+
+.hello h1{font-size:1.6rem}
+.idgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 16px}
+.idgrid div{min-width:0}
+.idgrid b{display:block;font-weight:700;overflow-wrap:anywhere}
+
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--surface-2);color:var(--ink);white-space:nowrap}
+.st-prevu{background:var(--accent-soft);color:var(--ink)}
+.st-encours{background:var(--brand-soft);color:var(--ink)}
+.st-termine{background:var(--surface-2);color:var(--muted)}
+.st-bad{background:var(--danger-soft);color:var(--ink)}
+.st-good{background:var(--ok-soft);color:var(--ink)}
+
+/* segment Tentatives / Bilan */
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--surface-2);border-radius:12px;padding:4px;gap:4px}
+.seg a{display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:700}
+.seg a[aria-current="page"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+
+/* tentatives */
+.timeline{display:flex;flex-direction:column;gap:12px}
+.titem{display:grid;grid-template-columns:6px 1fr;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 14px 14px 0;overflow:hidden}
+.titem .bar{border-radius:0 4px 4px 0;background:var(--tc)}
+.titem .body{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ttype{color:var(--tc);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.titem h3{overflow-wrap:anywhere}
+.phase{font-weight:700;background:var(--brand-soft);border-radius:10px;padding:8px 10px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:.9rem}
+.notes{white-space:pre-wrap;font-size:.95rem;background:var(--surface-2);padding:8px 10px;border-radius:10px;overflow-wrap:anywhere}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.kv div{background:var(--surface-2);border-radius:10px;padding:8px 10px;min-width:0}
+.kv b{display:block;overflow-wrap:anywhere}
+.kv .label{font-size:.7rem}
+.sub{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.sub-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.line{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;background:var(--surface-2);border-radius:10px;padding:8px 10px}
+.line .grow{min-width:0;overflow-wrap:anywhere}
+.titem details>summary{cursor:pointer;font-weight:700;color:var(--brand);list-style:none;min-height:38px;display:flex;align-items:center}
+.titem details>summary::-webkit-details-marker{display:none}
+.titem details[open]>summary .more{display:none}
+.titem details:not([open])>summary .less{display:none}
+.titem details>div{display:flex;flex-direction:column;gap:10px}
+
+.cal{display:flex;flex-direction:column;gap:6px;max-height:420px;overflow:auto}
+.cday{background:var(--surface-2);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:4px}
+.cday.now{outline:2px solid var(--brand);outline-offset:-2px}
+.cdate{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cdate span:not(.chip){color:var(--muted);font-size:.85rem;font-weight:700}
+.cmed{display:flex;gap:8px;align-items:center;font-size:.92rem}
+.cmed .grow{min-width:0;overflow-wrap:anywhere}
+/* aujourd'hui */
+.today{display:flex;flex-direction:column;gap:8px}
+.today .line{align-items:center}
+.today .line.ok{background:var(--ok-soft)}
+
+/* bilan */
+.bgroup{display:flex;flex-direction:column;gap:8px}
+.bitem{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.bitem .res{font-weight:700;overflow-wrap:anywhere}
+
+/* rappels */
+.rlist{display:flex;flex-direction:column;gap:10px}
+.ritem{display:grid;grid-template-columns:62px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.rdate{background:var(--brand-soft);border-radius:10px;text-align:center;padding:6px 2px;font-variant-numeric:tabular-nums;line-height:1.15}
+.rdate b{display:block;font-size:1.35rem}
+.rdate span{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}
+.ritem.due .rdate{background:var(--accent);color:var(--brand-ink)}
+.ritem.done{opacity:.6}
+.ritem .body{display:flex;flex-direction:column;gap:6px;min-width:0}
+
+/* contacts */
+.clist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.contact{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.contact.prim{border:2px solid var(--danger)}
+.contact .num{font-variant-numeric:tabular-nums;font-size:1.05rem;user-select:all;overflow-wrap:anywhere}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:700;font-family:var(--f-display);flex:none}
+
+/* éducation */
+.edu details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.edu details+details{margin-top:10px}
+.edu summary{cursor:pointer;list-style:none;padding:14px 16px;display:flex;align-items:center;gap:12px;font-family:var(--f-display);font-weight:700;font-size:1.05rem;min-height:56px}
+.edu summary::-webkit-details-marker{display:none}
+.edu summary::after{content:"+";margin-left:auto;font-size:1.4rem;color:var(--muted)}
+.edu details[open] summary::after{content:"–"}
+.edu summary .sw{width:12px;height:12px;border-radius:4px;background:var(--tc,var(--brand));flex:none}
+.edu .content{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px;max-width:68ch}
+.edu .content h4{margin:6px 0 0;font-size:.98rem}
+.edu ul,.edu ol{margin:0;padding-left:1.2em}
+.edu li{margin:3px 0}
+.se{display:grid;gap:8px}
+.se div{background:var(--surface-2);border-radius:10px;padding:10px 12px}
+.se b{display:block}
+.steps{counter-reset:s;display:grid;gap:8px;list-style:none;padding:0!important}
+.steps li{counter-increment:s;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;background:var(--surface-2);border-radius:10px;padding:10px 12px;margin:0!important}
+.steps li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.steps b{display:block}
+.disclaimer{border:1.5px dashed var(--accent);background:var(--accent-soft);border-radius:var(--r);padding:14px;font-size:.92rem}
+
+/* formulaires */
+dialog{border:none;border-radius:18px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--surface);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,8,15,.55)}
+dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 24px)}
+.dlg-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dlg-body{padding:16px 18px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dlg-foot{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label{font-size:.88rem;font-weight:700}
+.field .hint{font-size:.8rem;color:var(--muted)}
+input,select,textarea{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 10px}
+textarea{min-height:84px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);outline:none}
+.check{display:flex;gap:10px;align-items:center;font-weight:400}
+.check input{width:22px;min-height:22px;height:22px;accent-color:var(--brand);flex:none}
+.phone{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:6px}
+.dt{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:6px}
+.sect{grid-column:1/-1;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+@media (max-width:520px){.dlg-body{grid-template-columns:1fr}}
+
+.empty{text-align:center;padding:24px 16px;border:1.5px dashed var(--line);border-radius:var(--r);display:flex;flex-direction:column;gap:10px;align-items:center;color:var(--muted)}
+.banner{background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:.92rem}
+
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+.tabbar-in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 10px;text-decoration:none;color:var(--muted);font-size:.72rem;font-weight:700;min-height:58px}
+.tab[aria-current="page"]{color:var(--brand)}
+.tab[aria-current="page"] svg{stroke-width:2.4}
+
+footer.credit{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;display:flex;flex-direction:column;gap:4px;text-align:center}
+footer.credit b{color:var(--ink)}
+
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;max-width:calc(100vw - 32px);box-shadow:var(--shadow)}
+.sumbox{white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.82rem;background:var(--surface-2);border-radius:10px;padding:12px;max-height:46vh;overflow:auto;overflow-wrap:anywhere}
+
+.qrwrap{padding:16px 18px 20px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.qrbox{background:#fff;padding:10px;border-radius:12px;width:min(340px,80vw);aspect-ratio:1;max-width:100%}
+.qrbox svg{width:100%;height:100%;display:block}
+#fiche{display:none}
+@media print{
+  body{background:#fff;color:#000;font-size:11.5pt}
+  body::before,.topbar,.tabbar,main,.toast,dialog{display:none!important}
+  #fiche{display:block;padding:0}
+  #fiche h1{font-size:18pt;margin-bottom:4pt}
+  #fiche h2{font-size:13pt;margin:14pt 0 4pt;border-bottom:1px solid #999;padding-bottom:2pt}
+  #fiche h3{font-size:11.5pt;margin:8pt 0 3pt}
+  #fiche table{width:100%;border-collapse:collapse;margin-bottom:4pt}
+  #fiche td,#fiche th{border:1px solid #bbb;padding:4pt 6pt;text-align:left;vertical-align:top;font-size:10pt}
+  #fiche .foot{margin-top:16pt;font-size:9pt;color:#444}
+}
+@media (prefers-reduced-motion:no-preference){.btn,.tab,.seg a{transition:color .15s,border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brandmark">
+      <svg width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="currentColor" opacity=".16"/><circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="26.5" cy="30" r="6" fill="currentColor"/><circle cx="37.5" cy="35" r="6" fill="currentColor" opacity=".7"/></svg>
+      <div style="min-width:0"><b>Mon Parcours AMP</b><small id="hdr-sub">Assistance médicale à la procréation</small></div>
+    </div>
+    <a class="iconbtn" href="#donnees" aria-label="Sauvegarder, restaurer, partager">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Mes données
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ACCUEIL -->
+  <section class="view" id="v-accueil" data-view="accueil"></section>
+
+  <!-- PARCOURS : TENTATIVES -->
+  <section class="view" id="v-parcours" data-view="parcours" hidden>
+    <div class="view-head">
+      <div><h1>Mon parcours</h1><p>Chaque tentative : traitement, contrôles, ponction, transfert, résultat.</p></div>
+      <button class="btn btn-primary" data-act="add-tent"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Nouvelle tentative</button>
+    </div>
+    <nav class="seg" aria-label="Parcours"><a href="#parcours" aria-current="page">Tentatives</a><a href="#bilan">Bilan</a></nav>
+    <div id="tent-list" class="timeline"></div>
+  </section>
+
+  <!-- PARCOURS : BILAN -->
+  <section class="view" id="v-bilan" data-view="bilan" hidden>
+    <div class="view-head">
+      <div><h1>Mon parcours</h1><p>Examens du bilan d’infertilité, pour vous et votre conjoint.</p></div>
+      <button class="btn btn-primary" data-act="add-bilan"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter un examen</button>
+    </div>
+    <nav class="seg" aria-label="Parcours"><a href="#parcours">Tentatives</a><a href="#bilan" aria-current="page">Bilan</a></nav>
+    <div id="bilan-list" class="view"></div>
+  </section>
+
+  <!-- RAPPELS -->
+  <section class="view" id="v-rappels" data-view="rappels" hidden>
+    <div class="view-head">
+      <div><h1>Mes rappels</h1><p>Injections, échographies, prises de sang, rendez-vous.</p></div>
+      <button class="btn btn-primary" data-act="add-rappel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button>
+    </div>
+    <div class="card flat" id="notif-card"></div>
+    <div id="rappel-list" class="rlist"></div>
+  </section>
+
+  <!-- EQUIPE -->
+  <section class="view" id="v-equipe" data-view="equipe" hidden>
+    <div class="view-head">
+      <div><h1>Mon équipe AMP</h1><p>Appelez ou écrivez sur WhatsApp en un geste.</p></div>
+      <button class="btn btn-primary" data-act="add-contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ajouter</button>
+    </div>
+    <div id="contact-list" class="clist"></div>
+  </section>
+
+  <!-- COMPRENDRE -->
+  <section class="view edu" id="v-comprendre" data-view="comprendre" hidden>
+    <div class="view-head"><div><h1>Comprendre mon parcours</h1><p>Les étapes, les traitements, et les signes qui doivent faire appeler.</p></div></div>
+
+    <div class="urgent">
+      <h2>Appelez votre équipe sans attendre si :</h2>
+      <ul>
+        <li><b>Ventre qui gonfle de plus en plus</b>, douleurs fortes du ventre, nausées ou vomissements, surtout dans les jours qui suivent le déclenchement ou la ponction.</li>
+        <li><b>Prise de poids rapide</b> : plus de 1 kg en 24 heures, ou plus de 2 kg en 3 jours.</li>
+        <li><b>Essoufflement</b>, difficulté à respirer couchée, douleur dans la poitrine.</li>
+        <li><b>Urines rares</b> ou très foncées alors que vous buvez.</li>
+        <li><b>Fièvre à 38 °C ou plus</b> après une ponction, une insémination ou un transfert.</li>
+        <li><b>Saignement abondant</b> (plus que des règles), ou malaise, évanouissement.</li>
+        <li>Après un test positif : <b>douleur d’un côté du bas-ventre</b>, avec ou sans saignement, ou douleur à l’épaule (risque de grossesse extra-utérine).</li>
+        <li>Mollet gonflé et douloureux, maux de tête intenses, troubles de la vue.</li>
+      </ul>
+      <p class="small">Appelez aussi le jour même en cas d’<b>oubli ou d’erreur d’injection</b>, surtout pour l’injection de déclenchement. Ne rattrapez jamais une dose en doublant sans avis.</p>
+      <div class="row" id="edu-urgent-actions"></div>
+    </div>
+
+    <div>
+      <details open>
+        <summary><span class="sw"></span>Les étapes d’une FIV ou ICSI</summary>
+        <div class="content">
+          <ol class="steps">
+            <li><div><b>Bilan du couple</b>Prises de sang hormonales, échographie, examen des trompes et de l’utérus pour la femme ; spermogramme pour l’homme ; sérologies pour les deux. Il permet de choisir la technique.</div></li>
+            <li><div><b>Stimulation des ovaires (8 à 12 jours environ)</b>Des injections chaque jour font grandir plusieurs follicules (petites poches qui contiennent chacune un ovocyte). Un second médicament empêche l’ovulation trop tôt.</div></li>
+            <li><div><b>Contrôles (monitorage)</b>Échographies et prises de sang tous les 2 à 3 jours. L’équipe adapte les doses : notez bien les nouvelles consignes après chaque contrôle.</div></li>
+            <li><div><b>Injection de déclenchement</b>Elle fait mûrir les ovocytes. Elle se fait à une <b>heure précise</b>, en général 34 à 36 heures avant la ponction. Mettez une alarme : l’heure compte.</div></li>
+            <li><div><b>Ponction des ovocytes</b>Par voie vaginale, sous anesthésie ou sédation, environ 20 minutes. Venez à jeun et accompagnée. Le même jour, le conjoint fait le recueil du sperme (2 à 5 jours d’abstinence avant, sauf autre consigne).</div></li>
+            <li><div><b>Fécondation au laboratoire</b>En FIV, ovocytes et spermatozoïdes sont mis ensemble. En ICSI, un spermatozoïde est injecté dans chaque ovocyte mûr. Le biologiste vous informe du nombre d’embryons.</div></li>
+            <li><div><b>Transfert de l’embryon</b>2 à 6 jours après la ponction (souvent J3 ou J5). Indolore, sans anesthésie, comme un frottis. Les embryons de bonne qualité non transférés peuvent être congelés.</div></li>
+            <li><div><b>Soutien hormonal et attente</b>La progestérone se poursuit jusqu’au test, et au-delà s’il est positif. Ne l’arrêtez pas sans avis. Une vie normale est possible : le repos au lit n’augmente pas les chances.</div></li>
+            <li><div><b>Test de grossesse (prise de sang βhCG)</b>Environ 11 à 14 jours après le transfert, à la date donnée par l’équipe. Un test urinaire fait trop tôt peut tromper. Si le test est positif, une échographie est prévue 2 à 3 semaines plus tard.</div></li>
+          </ol>
+        </div>
+      </details>
+
+      <details style="--tc:var(--t-iiu)">
+        <summary><span class="sw"></span>Les autres techniques</summary>
+        <div class="content">
+          <div class="se">
+            <div><b>Stimulation simple et rapports programmés</b>Comprimés (létrozole, clomifène) ou petites doses d’injections pour obtenir 1 ou 2 follicules. L’équipe indique les jours des rapports.</div>
+            <div><b>Insémination intra-utérine (IIU)</b>Stimulation légère, déclenchement, puis le sperme préparé au laboratoire est déposé dans l’utérus environ 36 heures après. Geste rapide et indolore. Test de grossesse environ 14 jours après.</div>
+            <div><b>Transfert d’embryons congelés (TEC)</b>Un embryon conservé est décongelé et transféré. L’utérus est préparé soit sur un cycle naturel surveillé, soit avec des œstrogènes puis de la progestérone. Pas de ponction.</div>
+            <div><b>Don d’ovocytes, de spermatozoïdes ou accueil d’embryons</b>Lorsque les gamètes du couple ne permettent pas la grossesse. Les règles dépendent de la loi de chaque pays : parlez-en avec l’équipe et le psychologue.</div>
+            <div><b>Préservation de la fertilité</b>Congeler ovocytes, embryons ou sperme avant un traitement qui pourrait abîmer la fertilité (chimiothérapie par exemple).</div>
+          </div>
+        </div>
+      </details>
+
+      <details style="--tc:var(--t-icsi)">
+        <summary><span class="sw"></span>Les médicaments</summary>
+        <div class="content">
+          <p>Les noms et les doses sont choisis pour vous. Les marques citées sont des exemples ; votre ordonnance peut en indiquer d’autres.</p>
+          <div class="se">
+            <div><b>Gonadotrophines (FSH, hMG)</b>Injections sous la peau chaque jour pour faire grandir les follicules. Ex. : follitropine (Gonal-f, Puregon, Rekovelle…), ménotropine (Menopur).</div>
+            <div><b>Antagonistes de la GnRH</b>Empêchent l’ovulation avant la ponction, ajoutés après quelques jours de stimulation. Ex. : ganirélix (Orgalutran), cétrorélix (Cetrotide).</div>
+            <div><b>Agonistes de la GnRH</b>Dans le protocole long, mettent les ovaires au repos avant la stimulation ; parfois utilisés pour le déclenchement. Ex. : triptoréline (Décapeptyl).</div>
+            <div><b>Déclenchement</b>hCG (Ovitrelle…) ou agoniste, en une seule injection à l’heure exacte prescrite.</div>
+            <div><b>Progestérone</b>Après la ponction ou pour le TEC : ovules ou gel vaginal, parfois injections. Ex. : Utrogestan, Crinone, Progestan.</div>
+            <div><b>Œstrogènes</b>Pour préparer l’utérus avant un TEC : comprimés, gel ou patch.</div>
+            <div><b>Comprimés de stimulation</b>Létrozole ou citrate de clomifène, en début de cycle.</div>
+          </div>
+          <h4>Bien faire ses injections</h4>
+          <ul>
+            <li>Rangez les stylos et flacons comme indiqué sur la notice : beaucoup se gardent au réfrigérateur (2 à 8 °C), jamais au congélateur. Pour un trajet, utilisez une glacière ou un sac isotherme.</li>
+            <li>Lavez-vous les mains. Piquez dans le ventre, à 3 ou 4 cm du nombril, en pinçant la peau. Changez de côté chaque jour.</li>
+            <li>Faites l’injection <b>à la même heure</b> chaque jour. Cochez « Fait » dans l’application pour ne pas douter.</li>
+            <li>Jetez les aiguilles dans une boîte rigide fermée (bouteille plastique épaisse), jamais à la poubelle directement.</li>
+            <li>Une petite rougeur ou un bleu au point d’injection est fréquent et sans gravité.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details style="--tc:var(--t-don)">
+        <summary><span class="sw"></span>Effets secondaires fréquents</summary>
+        <div class="content">
+          <div class="se">
+            <div><b>Ventre gonflé, sensation de pesanteur</b>Fréquent pendant la stimulation, car les ovaires grossissent. Portez des vêtements amples. Si cela augmente fortement, voir le syndrome d’hyperstimulation ci-dessous.</div>
+            <div><b>Seins tendus, maux de tête, fatigue</b>Liés aux hormones. Un antidouleur simple comme le paracétamol peut aider ; évitez l’aspirine et les anti-inflammatoires sauf prescription.</div>
+            <div><b>Humeur changeante, irritabilité, tristesse</b>Les hormones et l’attente pèsent. C’est normal. Parlez-en à votre conjoint, à l’équipe ou au psychologue.</div>
+            <div><b>Après la ponction</b>Douleurs comme des règles et petits saignements pendant 1 à 2 jours. Reposez-vous ce jour-là ; ne conduisez pas après une anesthésie.</div>
+            <div><b>Progestérone vaginale</b>Pertes blanchâtres, irritation, parfois somnolence. Ce n’est pas un signe d’échec.</div>
+            <div><b>Petits saignements après le transfert</b>Possibles. Continuez le traitement et prévenez l’équipe ; ne faites pas le test plus tôt.</div>
+          </div>
+        </div>
+      </details>
+
+      <details style="--tc:var(--danger)">
+        <summary><span class="sw"></span>Hyperstimulation ovarienne (HSO)</summary>
+        <div class="content">
+          <p>Une réaction trop forte des ovaires aux traitements. Elle survient surtout dans les jours qui suivent le déclenchement ou la ponction, et peut s’aggraver si une grossesse commence. Elle est plus fréquente quand beaucoup de follicules se sont développés, chez les femmes jeunes et en cas d’ovaires polykystiques (SOPK).</p>
+          <div class="se">
+            <div><b>Forme légère</b>Ventre un peu gonflé, gêne, nausées légères. Buvez régulièrement, mangez salé normalement, reposez-vous sans rester alitée toute la journée.</div>
+            <div><b>Signes d’alerte : appelez</b>Ventre qui gonfle de plus en plus, douleur forte, vomissements, prise de plus de 1 kg par jour, essoufflement, urines rares.</div>
+          </div>
+          <h4>Pendant les jours à risque</h4>
+          <ul>
+            <li>Pesez-vous chaque matin et notez le poids dans les notes de la tentative.</li>
+            <li>Buvez par petites quantités tout au long de la journée.</li>
+            <li>Évitez le sport intense et les rapports sexuels si l’équipe le demande (ovaires plus fragiles).</li>
+            <li>Ne prenez pas d’anti-inflammatoires.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary><span class="sw"></span>Vivre le parcours au quotidien</summary>
+        <div class="content">
+          <ul>
+            <li><b>Pour les deux :</b> arrêtez le tabac, évitez l’alcool, gardez un poids stable, marchez régulièrement. Cela améliore les chances.</li>
+            <li><b>Acide folique :</b> souvent prescrit avant et pendant le début de la grossesse. Demandez-le si on ne vous l’a pas proposé.</li>
+            <li><b>Pour l’homme :</b> évitez la chaleur prolongée (bains très chauds, ordinateur sur les cuisses), le tabac et le cannabis. Respectez l’abstinence demandée avant le recueil.</li>
+            <li><b>Plantes, remèdes traditionnels, compléments :</b> parlez-en toujours à l’équipe avant d’en prendre ; certains modifient les hormones.</li>
+            <li><b>Chances de succès :</b> elles dépendent surtout de l’âge de la femme et de la cause de l’infertilité. Il faut souvent plusieurs tentatives. Un échec n’est la faute de personne.</li>
+            <li><b>Le couple et la famille :</b> la pression de l’entourage peut être lourde. Vous n’êtes pas obligés d’expliquer vos soins. Le psychologue de l’équipe peut vous recevoir seule ou en couple.</li>
+            <li><b>Embryons congelés :</b> notez combien il en reste et où ils sont conservés. Le centre peut vous demander chaque année si vous souhaitez les garder : répondez, sinon ils pourraient ne plus être conservés.</li>
+            <li><b>Préparez vos consultations :</b> notez vos questions dans les notes de la tentative et apportez le résumé de l’application.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+
+    <div class="disclaimer">
+      <b>Information générale.</b> Ces explications ne remplacent pas l’avis de votre médecin. Chaque protocole est particulier : suivez les consignes écrites de votre équipe d’AMP. En cas d’urgence, appelez votre équipe ou les services d’urgence.
+    </div>
+  </section>
+
+  <section class="view" id="v-resume" data-view="resume" hidden></section>
+
+  <!-- DONNEES -->
+  <section class="view" id="v-donnees" data-view="donnees" hidden>
+    <div class="view-head"><div><h1>Mes données</h1><p>Sauvegarder, changer de téléphone, partager avec un médecin.</p></div></div>
+
+    <div class="card">
+      <div class="card-head"><h2>Partager mon parcours avec un médecin</h2></div>
+      <p class="muted small">Un résumé lisible : identité du couple, bilan, tentatives et résultats, embryons conservés, rendez-vous à venir, équipe. Envoyez-le par mail, WhatsApp, SMS ou AirDrop, ou imprimez-le.</p>
+      <div class="row">
+        <button class="btn btn-primary" data-act="share-summary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Partager le résumé</button>
+        <button class="btn" data-act="show-summary">Voir le résumé</button>
+        <button class="btn" data-act="qr-summary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v1M14 20h1M18 18h3v3"/></svg>QR code</button>
+        <button class="btn" data-act="print">Imprimer / PDF</button>
+      </div>
+      <div id="summary-panel" hidden>
+        <pre class="sumbox" id="summary-text"></pre>
+        <div class="row">
+          <button class="btn btn-sm" data-act="copy-summary">Copier</button>
+          <a class="btn btn-sm" id="sum-mail" href="#" target="_blank" rel="noopener">Mail</a>
+          <a class="btn btn-sm btn-wa" id="sum-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn btn-sm" id="sum-sms" href="#">SMS</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><h2>Changer de téléphone</h2><span class="chip" id="last-backup"></span></div>
+      <ol class="small" style="margin:0;padding-left:1.2em">
+        <li>Sur l’ancien téléphone, touchez <b>Sauvegarder</b> et envoyez le fichier où vous le retrouverez : à vous-même sur WhatsApp, par mail, sur Google Drive ou iCloud.</li>
+        <li>Sur le nouveau téléphone, ouvrez le même lien de l’application.</li>
+        <li>Touchez <b>Restaurer</b> et choisissez le fichier reçu. Tout votre parcours revient.</li>
+      </ol>
+      <div class="row">
+        <button class="btn btn-primary" data-act="backup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Sauvegarder</button>
+        <label class="btn" for="import-file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9M7 14l5-5 5 5M5 3h14"/></svg>Restaurer</label>
+        <input type="file" id="import-file" accept=".json,application/json" hidden>
+      </div>
+      <div id="import-confirm" class="banner" hidden></div>
+      <p class="small muted">Faites une sauvegarde après chaque étape importante. L’application vous le rappelle tous les 15 jours.</p>
+    </div>
+
+    <div class="card flat" id="app-link-card" hidden>
+      <h2>Faire connaître l’application</h2>
+      <p class="small muted">Montrez ce QR code à une autre patiente : en le scannant, elle ouvre l’application sur son téléphone, vide, sans aucune de vos données.</p>
+      <div class="row"><button class="btn" data-act="qr-app">QR code de l’application</button></div>
+    </div>
+
+    <div class="card flat">
+      <h2>Confidentialité</h2>
+      <p class="small">Vos informations restent <b>uniquement sur ce téléphone</b>, dans ce navigateur. Elles ne sont envoyées à aucun serveur, ni au centre d’AMP, ni à l’auteur de l’application. Vous seule décidez de les partager. Si vous effacez les données du navigateur ou perdez votre téléphone sans sauvegarde, elles sont perdues. Protégez votre téléphone par un code.</p>
+    </div>
+
+    <div class="card flat">
+      <h2>Effacer toutes mes données</h2>
+      <p class="small muted">Supprime l’identité, le bilan, les tentatives, les rappels et les contacts de ce téléphone.</p>
+      <div class="row"><button class="btn" data-act="reset">Effacer tout</button></div>
+    </div>
+  </section>
+
+  <footer class="credit">
+    <span>Conception : <b>Pr Mamour GUEYE</b></span>
+    <a href="mailto:mamour1.gueye@ucad.edu.sn">mamour1.gueye@ucad.edu.sn</a>
+    <span>Outil d’accompagnement de la patiente. Ne remplace pas un avis médical.</span>
+  </footer>
+</main>
+
+<nav class="tabbar" aria-label="Navigation">
+  <div class="tabbar-in">
+    <a class="tab" href="#accueil" data-tab="accueil"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+    <a class="tab" href="#parcours" data-tab="parcours"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="9.5" cy="11" r="2.6"/><circle cx="14.5" cy="13.4" r="2.6"/></svg>Parcours</a>
+    <a class="tab" href="#rappels" data-tab="rappels"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></svg>Rappels</a>
+    <a class="tab" href="#equipe" data-tab="equipe"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Équipe</a>
+    <a class="tab" href="#comprendre" data-tab="comprendre"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7"/></svg>Comprendre</a>
+  </div>
+</nav>
+
+<!-- DIALOGUE : IDENTITÉ DU COUPLE -->
+<dialog id="dlg-profil" aria-labelledby="dlg-profil-t">
+  <form id="f-profil" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-profil-t">Notre couple</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <div class="sect full label" style="margin-top:0;border-top:none;padding-top:0">Moi</div>
+      <div class="field"><label for="p-prenom">Prénom</label><input id="p-prenom" name="prenom"></div>
+      <div class="field"><label for="p-nom">Nom</label><input id="p-nom" name="nom"></div>
+      <div class="field"><label for="p-naissance">Date de naissance</label><input id="p-naissance" name="naissance" type="date"></div>
+      <div class="field"><label for="p-groupe">Groupe sanguin</label><select id="p-groupe" name="groupe" data-groups></select></div>
+      <div class="field full"><label for="p-tel">Mon téléphone</label><div class="phone"><select id="p-telpays" name="telPays" data-countries></select><input id="p-tel" name="tel" type="tel" inputmode="tel" placeholder="77 123 45 67"></div></div>
+      <div class="field full"><label for="p-adresse">Adresse / ville</label><input id="p-adresse" name="adresse"></div>
+      <div class="field"><label for="p-allergies">Allergies</label><input id="p-allergies" name="allergies" placeholder="ex. pénicilline, latex"></div>
+      <div class="field"><label for="p-cycle">Mes cycles</label><input id="p-cycle" name="cycle" placeholder="ex. réguliers, 28 jours"></div>
+      <div class="field full"><label for="p-grossesses">Grossesses et enfants antérieurs</label><input id="p-grossesses" name="grossesses" placeholder="ex. 1 fausse couche en 2022, pas d’enfant"></div>
+      <div class="field full"><label for="p-atcd">Maladies, opérations</label><input id="p-atcd" name="antecedents" placeholder="ex. fibrome opéré, drépanocytose AS, hypertension"></div>
+      <div class="field full"><label for="p-ttt">Médicaments habituels</label><textarea id="p-ttt" name="medicaments"></textarea></div>
+
+      <div class="sect full label">Notre parcours</div>
+      <div class="field"><label for="p-depuis">Désir de grossesse depuis</label><input id="p-depuis" name="depuis" inputmode="numeric" placeholder="ex. 2021"></div>
+      <div class="field"><label for="p-typeinf">Infertilité</label><select id="p-typeinf" name="typeInf"><option value="">—</option><option value="primaire">Primaire (jamais de grossesse)</option><option value="secondaire">Secondaire (grossesse antérieure)</option></select></div>
+      <div class="field full"><label for="p-indic">Cause retenue / indication</label><input id="p-indic" name="indication" list="dl-indic" placeholder="ex. trompes bouchées, SOPK, cause masculine"><span class="hint">Tel qu’écrit par votre médecin. Plusieurs causes possibles.</span></div>
+      <div class="field"><label for="p-centre">Centre d’AMP</label><input id="p-centre" name="centre"></div>
+      <div class="field"><label for="p-dossier">N° de dossier</label><input id="p-dossier" name="dossier"></div>
+
+      <div class="sect full label">Mon conjoint (si concerné)</div>
+      <div class="field"><label for="p-cprenom">Prénom</label><input id="p-cprenom" name="cPrenom"></div>
+      <div class="field"><label for="p-cnom">Nom</label><input id="p-cnom" name="cNom"></div>
+      <div class="field"><label for="p-cnaissance">Date de naissance</label><input id="p-cnaissance" name="cNaissance" type="date"></div>
+      <div class="field"><label for="p-cgroupe">Groupe sanguin</label><select id="p-cgroupe" name="cGroupe" data-groups></select></div>
+      <div class="field full"><label for="p-ctel">Téléphone</label><div class="phone"><select id="p-ctelpays" name="cTelPays" data-countries></select><input id="p-ctel" name="cTel" type="tel" inputmode="tel"></div></div>
+      <div class="field full"><label for="p-catcd">Maladies, opérations, médicaments</label><input id="p-catcd" name="cAntecedents" placeholder="ex. varicocèle opérée, diabète"></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+<datalist id="dl-indic"><option>Trompes bouchées ou abîmées</option><option>Syndrome des ovaires polykystiques (SOPK)</option><option>Endométriose</option><option>Réserve ovarienne basse</option><option>Fibromes, polypes ou synéchies</option><option>Trouble de l’ovulation</option><option>Cause masculine (spermogramme anormal)</option><option>Infertilité inexpliquée</option><option>Infertilité mixte (les deux conjoints)</option></datalist>
+
+<!-- DIALOGUE : EXAMEN DU BILAN -->
+<dialog id="dlg-bilan" aria-labelledby="dlg-bilan-t">
+  <form id="f-bilan" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-bilan-t">Examen du bilan</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="id">
+      <div class="field"><label for="b-qui">Pour qui ?</label><select id="b-qui" name="qui"><option value="femme">Moi</option><option value="homme">Mon conjoint</option><option value="couple">Le couple</option></select></div>
+      <div class="field"><label for="b-date">Date</label><input id="b-date" name="date" type="date"></div>
+      <div class="field full"><label for="b-examen">Examen</label><select id="b-examen" name="examen"></select></div>
+      <div class="field full"><label for="b-prec">Précision (facultatif)</label><input id="b-prec" name="precision" placeholder="ex. AMH, ou nom d’un examen absent de la liste"></div>
+      <div class="field full"><label for="b-res">Résultat</label><input id="b-res" name="resultat" placeholder="ex. 2,1 ng/mL ; trompe droite bouchée ; normal"></div>
+      <div class="field full"><label for="b-notes">Notes</label><textarea id="b-notes" name="notes" placeholder="Laboratoire, commentaire du médecin, examen à refaire…"></textarea></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<!-- DIALOGUE : TENTATIVE -->
+<dialog id="dlg-tent" aria-labelledby="dlg-tent-t">
+  <form id="f-tent" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-tent-t">Tentative</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="id">
+      <div class="field"><label for="t-type">Technique</label><select id="t-type" name="type" required></select></div>
+      <div class="field"><label for="t-num">N° de la tentative</label><input id="t-num" name="numero" inputmode="numeric" placeholder="ex. 1"></div>
+      <div class="field"><label for="t-statut">Statut</label><select id="t-statut" name="statut"><option value="prevu">Prévue</option><option value="encours" selected>En cours</option><option value="termine">Terminée</option></select></div>
+      <div class="field"><label for="t-debut" id="t-debut-l">Début du traitement (J1)</label><input id="t-debut" name="debut" type="date"></div>
+      <div class="field full" data-types="induction iiu fiv icsi don tec"><label for="t-proto">Protocole</label><input id="t-proto" name="protocole" list="dl-proto" placeholder="ex. antagoniste, agoniste long, cycle naturel"></div>
+      <div class="field"><label for="t-lieu">Centre / lieu</label><input id="t-lieu" name="lieu"></div>
+      <div class="field"><label for="t-medecin">Médecin</label><input id="t-medecin" name="medecin"></div>
+
+      <div class="sect full label">Dates clés</div>
+      <div class="field full" data-types="induction iiu fiv icsi don"><label for="t-decl">Injection de déclenchement</label><div class="dt"><input id="t-decl" name="declDate" type="date"><input name="declHeure" type="time" aria-label="Heure du déclenchement"></div><span class="hint">L’heure exacte compte : notez-la comme sur l’ordonnance.</span></div>
+      <div class="field full" data-types="fiv icsi don"><label for="t-pon">Ponction des ovocytes</label><div class="dt"><input id="t-pon" name="ponDate" type="date"><input name="ponHeure" type="time" aria-label="Heure de la ponction"></div></div>
+      <div class="field full" data-types="iiu"><label for="t-ins">Insémination</label><div class="dt"><input id="t-ins" name="insDate" type="date"><input name="insHeure" type="time" aria-label="Heure de l’insémination"></div></div>
+      <div class="field full" data-types="fiv icsi tec don"><label for="t-tr">Transfert d’embryon(s)</label><div class="dt"><input id="t-tr" name="trDate" type="date"><input name="trHeure" type="time" aria-label="Heure du transfert"></div></div>
+      <div class="field full"><label for="t-test">Test de grossesse (βhCG)</label><input id="t-test" name="testDate" type="date"></div>
+      <div class="field full"><label class="check"><input type="checkbox" name="autoRappels" id="t-auto" checked>Créer automatiquement les rappels de ces dates</label></div>
+
+      <div class="sect full label" data-types="fiv icsi tec don">Laboratoire</div>
+      <div class="field" data-types="fiv icsi don"><label for="t-ovo">Ovocytes recueillis</label><input id="t-ovo" name="ovocytes" inputmode="numeric"></div>
+      <div class="field" data-types="fiv icsi don"><label for="t-mat">Ovocytes mûrs</label><input id="t-mat" name="matures" inputmode="numeric"></div>
+      <div class="field" data-types="fiv icsi don"><label for="t-fec">Embryons obtenus</label><input id="t-fec" name="embryons" inputmode="numeric"></div>
+      <div class="field" data-types="tec"><label for="t-dec">Embryons décongelés</label><input id="t-dec" name="decongeles" inputmode="numeric"></div>
+      <div class="field" data-types="fiv icsi tec don"><label for="t-ntr">Embryons transférés</label><input id="t-ntr" name="transferes" inputmode="numeric"></div>
+      <div class="field" data-types="fiv icsi tec don"><label for="t-stade">Stade au transfert</label><select id="t-stade" name="stade"><option value="">—</option><option>J2</option><option>J3</option><option>J5 (blastocyste)</option><option>J6 (blastocyste)</option></select></div>
+      <div class="field" data-types="fiv icsi don"><label for="t-cong">Embryons congelés</label><input id="t-cong" name="congeles" inputmode="numeric"></div>
+      <div class="field full" data-types="fiv icsi don iiu"><label for="t-sperme">Sperme utilisé</label><input id="t-sperme" name="sperme" placeholder="ex. frais du conjoint, congelé, don"></div>
+
+      <div class="sect full label">Résultat</div>
+      <div class="field"><label for="t-hcg">Taux de βhCG</label><input id="t-hcg" name="hcg" placeholder="ex. 245 UI/L"></div>
+      <div class="field"><label for="t-res">Résultat</label><select id="t-res" name="resultat"></select></div>
+      <div class="field full"><label for="t-notes">Notes</label><textarea id="t-notes" name="notes" placeholder="Ressenti, poids du matin, questions pour la prochaine consultation…"></textarea></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+<datalist id="dl-proto"><option>Antagoniste</option><option>Agoniste long</option><option>Agoniste court</option><option>Cycle naturel</option><option>Cycle naturel modifié</option><option>Traitement hormonal substitutif (THS)</option><option>Létrozole</option><option>Citrate de clomifène</option><option>Stimulation légère</option></datalist>
+
+<!-- DIALOGUE : MÉDICAMENT D'UNE TENTATIVE -->
+<dialog id="dlg-med" aria-labelledby="dlg-med-t">
+  <form id="f-med" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-med-t">Médicament du protocole</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="id"><input type="hidden" name="tid">
+      <div class="field full"><label for="m-nom">Médicament</label><input id="m-nom" name="nom" required list="dl-med" placeholder="ex. Gonal-f, Menopur, Orgalutran, Utrogestan"></div>
+      <div class="field"><label for="m-dose">Dose</label><input id="m-dose" name="dose" placeholder="ex. 225 UI, 0,25 mg, 200 mg × 3"></div>
+      <div class="field"><label for="m-voie">Comment</label><select id="m-voie" name="voie"><option value="sc">Injection sous la peau</option><option value="im">Injection dans le muscle</option><option value="vag">Ovule ou gel vaginal</option><option value="po">Comprimé</option><option value="cut">Patch ou gel sur la peau</option><option value="nas">Spray nasal</option><option value="autre">Autre</option></select></div>
+      <div class="field"><label for="m-heure">Heure</label><input id="m-heure" name="heure" type="time" value="20:00"></div>
+      <div class="field"><label for="m-debut">Du</label><input id="m-debut" name="debut" type="date" required></div>
+      <div class="field"><label for="m-fin">Au (si connu)</label><input id="m-fin" name="fin" type="date"></div>
+      <div class="field full"><label class="check"><input type="checkbox" name="rappel" id="m-rappel" checked>Me le rappeler chaque jour à cette heure</label></div>
+      <div class="field full"><label for="m-notes">Consigne</label><input id="m-notes" name="notes" placeholder="ex. garder au réfrigérateur ; dose à revoir après l’écho"></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+<datalist id="dl-med"><option>Gonal-f (follitropine alfa)</option><option>Puregon (follitropine bêta)</option><option>Rekovelle (follitropine delta)</option><option>Bemfola (follitropine alfa)</option><option>Menopur (ménotropine)</option><option>Orgalutran (ganirélix)</option><option>Cetrotide (cétrorélix)</option><option>Décapeptyl (triptoréline)</option><option>Ovitrelle (hCG) – déclenchement</option><option>Utrogestan (progestérone)</option><option>Progestan (progestérone)</option><option>Crinone (progestérone gel)</option><option>Provames (estradiol)</option><option>Estradiol gel ou patch</option><option>Létrozole</option><option>Clomid (citrate de clomifène)</option><option>Acide folique</option><option>Aspirine faible dose</option><option>Héparine (anticoagulant)</option></datalist>
+
+<!-- DIALOGUE : CONTRÔLE (MONITORAGE) -->
+<dialog id="dlg-suivi" aria-labelledby="dlg-suivi-t">
+  <form id="f-suivi" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-suivi-t">Contrôle</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="id"><input type="hidden" name="tid">
+      <div class="field"><label for="s-date">Date</label><input id="s-date" name="date" type="date" required></div>
+      <div class="field"><label for="s-type">Examen</label><select id="s-type" name="type"><option value="both">Échographie et prise de sang</option><option value="echo">Échographie</option><option value="sang">Prise de sang</option></select></div>
+      <div class="field full"><label for="s-foll">Follicules (mm)</label><input id="s-foll" name="follicules" placeholder="ex. droit : 14, 16, 18 · gauche : 12, 15"></div>
+      <div class="field"><label for="s-endo">Endomètre (mm)</label><input id="s-endo" name="endometre" inputmode="decimal"></div>
+      <div class="field"><label for="s-e2">Estradiol (E2)</label><input id="s-e2" name="e2" placeholder="ex. 1200 pg/mL"></div>
+      <div class="field"><label for="s-lh">LH</label><input id="s-lh" name="lh" placeholder="ex. 3,2 UI/L"></div>
+      <div class="field"><label for="s-p4">Progestérone (P4)</label><input id="s-p4" name="p4" placeholder="ex. 0,8 ng/mL"></div>
+      <div class="field full"><label for="s-cons">Nouvelle consigne</label><input id="s-cons" name="consigne" placeholder="ex. continuer Gonal-f 225, ajouter Orgalutran demain, contrôle dans 2 jours"></div>
+      <div class="field full"><label for="s-notes">Notes</label><textarea id="s-notes" name="notes"></textarea></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<!-- DIALOGUE : RAPPEL -->
+<dialog id="dlg-rappel" aria-labelledby="dlg-rappel-t">
+  <form id="f-rappel" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-rappel-t">Rappel</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="id">
+      <div class="field full"><label for="r-titre">Quoi ?</label><input id="r-titre" name="titre" required placeholder="ex. Échographie de contrôle, Menopur 150 UI"></div>
+      <div class="field"><label for="r-cat">Catégorie</label><select id="r-cat" name="cat"></select></div>
+      <div class="field"><label for="r-rep">Répéter</label><select id="r-rep" name="rep"><option value="none">Une seule fois</option><option value="daily">Chaque jour</option><option value="weekly">Chaque semaine</option></select></div>
+      <div class="field"><label for="r-date">Date</label><input id="r-date" name="date" type="date" required></div>
+      <div class="field"><label for="r-heure">Heure</label><input id="r-heure" name="heure" type="time" required value="08:00"></div>
+      <div class="field"><label for="r-fin">Jusqu’au (si répété)</label><input id="r-fin" name="fin" type="date"></div>
+      <div class="field"><label for="r-avance">Me prévenir</label><select id="r-avance" name="avance"><option value="0">À l’heure</option><option value="15">15 min avant</option><option value="30">30 min avant</option><option value="60">1 h avant</option><option value="1440">La veille</option></select></div>
+      <div class="field full"><label for="r-lieu">Lieu</label><input id="r-lieu" name="lieu"></div>
+      <div class="field full"><label for="r-notes">Notes</label><textarea id="r-notes" name="notes" placeholder="ex. venir à jeun, apporter les résultats"></textarea></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<!-- DIALOGUE : CONTACT -->
+<dialog id="dlg-contact" aria-labelledby="dlg-contact-t">
+  <form id="f-contact" autocomplete="off">
+    <div class="dlg-head"><h2 id="dlg-contact-t">Contact de l’équipe</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+    <div class="dlg-body">
+      <input type="hidden" name="id">
+      <div class="field"><label for="c-nom">Nom</label><input id="c-nom" name="nom" required placeholder="ex. Dr Diop"></div>
+      <div class="field"><label for="c-role">Fonction / spécialité</label><select id="c-role" name="role"></select></div>
+      <div class="field full"><label for="c-precision">Précision (facultatif)</label><input id="c-precision" name="precision" placeholder="ex. laboratoire de FIV, centre d’AMP"><span class="hint">Pour une spécialité absente de la liste, choisissez « Autre » et écrivez-la ici.</span></div>
+      <div class="field full"><label for="c-tel">Pays et numéro</label><div class="phone"><select id="c-pays" name="pays" data-countries></select><input id="c-tel" name="tel" type="tel" inputmode="tel" required placeholder="77 123 45 67"></div><span class="hint" id="c-preview"></span></div>
+      <div class="field full"><label class="check"><input type="checkbox" name="wa" id="c-wa" checked>Joignable sur WhatsApp avec ce numéro</label></div>
+      <div class="field full"><label for="c-email">E-mail (facultatif)</label><input id="c-email" name="email" type="email"></div>
+      <div class="field full"><label for="c-horaires">Horaires / remarque</label><input id="c-horaires" name="horaires" placeholder="ex. du lundi au vendredi, 8 h – 16 h"></div>
+      <div class="field full"><label class="check"><input type="checkbox" name="urgence" id="c-urg">Contact à appeler en cas d’urgence</label></div>
+    </div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Annuler</button><button class="btn btn-primary" type="submit">Enregistrer</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-qr" aria-labelledby="dlg-qr-t">
+  <div class="dlg-head"><h2 id="dlg-qr-t">QR code</h2><button type="button" class="btn btn-sm btn-ghost" data-close>Fermer</button></div>
+  <div class="qrwrap"><div class="qrbox" id="qr-box"></div><p class="small" id="qr-cap"></p></div>
+</dialog>
+
+<div id="fiche"></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script src="qrcode.js"></script>
+<script>
+(function(){
+'use strict';
+var KEY='parcours-amp-v1', APP_ID='mon-parcours-amp', APP_NAME='Mon Parcours AMP';
+var TYPES={induction:'Stimulation simple / rapports programmés',iiu:'Insémination intra-utérine (IIU)',fiv:'FIV',icsi:'FIV-ICSI',tec:'Transfert d’embryons congelés (TEC)',don:'Don (ovocytes, sperme ou embryons)',autre:'Autre'};
+var TSHORT={induction:'Stimulation simple',iiu:'IIU',fiv:'FIV',icsi:'ICSI',tec:'TEC',don:'Don',autre:'Autre'};
+var STATUTS={prevu:'Prévue',encours:'En cours',termine:'Terminée'};
+var RESULTS={'':'—',attente:'En attente',negatif:'Test négatif',positif:'Test positif',grossesse:'Grossesse confirmée à l’échographie',fc:'Fausse couche',geu:'Grossesse extra-utérine',naissance:'Naissance',annule:'Cycle annulé'};
+var RES_TONE={negatif:'st-bad',fc:'st-bad',geu:'st-bad',annule:'st-termine',positif:'st-good',grossesse:'st-good',naissance:'st-good',attente:'st-prevu'};
+var RCATS={injection:'Injection',medicament:'Médicament',controle:'Écho / prise de sang',rdv:'Rendez-vous',autre:'Autre'};
+var REPS={none:'',daily:'Chaque jour',weekly:'Chaque semaine'};
+var VOIES={sc:'sous la peau',im:'dans le muscle',vag:'voie vaginale',po:'comprimé',cut:'sur la peau',nas:'spray nasal',autre:''};
+var SUIVI_T={both:'Écho + prise de sang',echo:'Échographie',sang:'Prise de sang'};
+var QUI={femme:'Moi',homme:'Mon conjoint',couple:'Le couple'};
+var EXAMS=[
+  ['Bilan de la femme',['AMH (réserve ovarienne)','FSH, LH, estradiol (J2–J4)','Échographie pelvienne (compte des follicules)','Hystérosalpingographie','Hystéroscopie','Échographie 3D / IRM pelvienne','Prolactine','TSH (thyroïde)','Progestérone (J21)','Frottis du col','Électrophorèse de l’hémoglobine','Glycémie','Rubéole, toxoplasmose']],
+  ['Bilan de l’homme',['Spermogramme','Spermocytogramme','Test de migration-survie (TMS)','Spermoculture','Échographie testiculaire','FSH, testostérone']],
+  ['Pour les deux',['Sérologie VIH','Sérologie hépatite B','Sérologie hépatite C','Sérologie syphilis','Chlamydia','Caryotype','Groupe sanguin']],
+  ['Autre',['Autre examen (préciser)']]
+];
+var ROLE_GROUPS=[
+  ['Centre d’AMP',['Gynécologue AMP / médecin de la reproduction','Biologiste de la reproduction','Laboratoire de FIV','Sage-femme','Infirmier(e) de coordination AMP','Échographiste','Psychologue','Anesthésiste','Secrétariat du centre']],
+  ['Spécialistes',['Andrologue','Urologue','Endocrinologue','Généticien(ne)','Chirurgien(ne) gynécologue','Gynécologue-obstétricien(ne) (suivi de grossesse)','Médecin interniste','Hématologue']],
+  ['Autour du parcours',['Médecin traitant','Laboratoire d’analyses','Centre de radiologie','Pharmacie','Nutritionniste','Assistant(e) social(e)','Association de patientes']],
+  ['Urgences et autres',['Urgences gynécologiques','Service des urgences','Autre (préciser)']]
+];
+var COUNTRIES=[['SN','Sénégal','221'],['ML','Mali','223'],['MR','Mauritanie','222'],['GM','Gambie','220'],['GN','Guinée','224'],['GW','Guinée-Bissau','245'],['CV','Cap-Vert','238'],['CI',"Côte d'Ivoire",'225'],['BF','Burkina Faso','226'],['NE','Niger','227'],['TG','Togo','228'],['BJ','Bénin','229'],['GH','Ghana','233'],['NG','Nigeria','234'],['CM','Cameroun','237'],['TD','Tchad','235'],['CF','Centrafrique','236'],['GA','Gabon','241'],['CG','Congo','242'],['CD','RD Congo','243'],['GQ','Guinée équatoriale','240'],['RW','Rwanda','250'],['BI','Burundi','257'],['DJ','Djibouti','253'],['MG','Madagascar','261'],['KM','Comores','269'],['MU','Maurice','230'],['MA','Maroc','212'],['DZ','Algérie','213'],['TN','Tunisie','216'],['EG','Égypte','20'],['ZA','Afrique du Sud','27'],['FR','France','33'],['BE','Belgique','32'],['CH','Suisse','41'],['LU','Luxembourg','352'],['ES','Espagne','34'],['IT','Italie','39'],['PT','Portugal','351'],['DE','Allemagne','49'],['GB','Royaume-Uni','44'],['CA','Canada','1'],['US','États-Unis','1'],['LB','Liban','961'],['SA','Arabie saoudite','966'],['AE','Émirats arabes unis','971'],['TR','Turquie','90'],['IN','Inde','91'],['CN','Chine','86']];
+var KEEP_ZERO={'225':1,'39':1};
+var GROUPS=['O+','O−','A+','A−','B+','B−','AB+','AB−'];
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function flag(iso){return iso.replace(/./g,function(c){return String.fromCodePoint(127397+c.charCodeAt(0))})}
+function country(iso){for(var i=0;i<COUNTRIES.length;i++)if(COUNTRIES[i][0]===iso)return COUNTRIES[i];return COUNTRIES[0]}
+function intl(iso,num){
+  var cc=country(iso)[2], raw=String(num||'').trim();
+  if(!raw)return '';
+  if(raw.charAt(0)==='+')return raw.replace(/\D/g,'');
+  var d=raw.replace(/\D/g,'');
+  if(d.indexOf('00')===0)return d.slice(2);
+  if(d.charAt(0)==='0'&&!KEEP_ZERO[cc])d=d.slice(1);
+  return cc+d;
+}
+function prettyIntl(iso,num){
+  var full=intl(iso,num); if(!full)return '';
+  var cc=country(iso)[2], rest=full.indexOf(cc)===0?full.slice(cc.length):full;
+  if(full.indexOf(cc)!==0)return '+'+full;
+  if(cc==='221'&&rest.length===9)return '+221 '+rest.replace(/^(\d{2})(\d{3})(\d{2})(\d{2})$/,'$1 $2 $3 $4');
+  return '+'+cc+' '+rest.replace(/\B(?=(\d{2})+$)/g,' ');
+}
+
+/* ---------- état ---------- */
+function empty(){return {v:1,app:APP_ID,patient:{},bilan:[],tentatives:[],rappels:[],contacts:[],notified:{},lastBackup:null,changedAt:null,demo:false,snoozeUntil:0}}
+var store=null; try{store=window.localStorage}catch(e){store=null}
+function load(){try{var raw=store&&store.getItem(KEY);if(raw)return normalize(JSON.parse(raw))}catch(e){}return empty()}
+function normalize(d){
+  var e=empty();for(var k in e)if(d[k]===undefined)d[k]=e[k];
+  ['bilan','tentatives','rappels','contacts'].forEach(function(k){if(!Array.isArray(d[k]))d[k]=[]});
+  if(typeof d.patient!=='object'||!d.patient)d.patient={};
+  if(typeof d.notified!=='object'||!d.notified)d.notified={};
+  d.tentatives.forEach(function(t){if(!Array.isArray(t.meds))t.meds=[];if(!Array.isArray(t.suivi))t.suivi=[];if(!t.autoR||typeof t.autoR!=='object')t.autoR={};t.meds.forEach(function(m){if(!m.faits||typeof m.faits!=='object')m.faits={}})});
+  return d;
+}
+var S=load();
+function save(changed){if(changed)S.changedAt=new Date().toISOString();try{store&&store.setItem(KEY,JSON.stringify(S))}catch(e){toast('Impossible d’enregistrer sur cet appareil')}}
+
+var toastT;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2800)}
+
+/* ---------- dates ---------- */
+var DAY=864e5;
+function pd(s,h){if(!s)return null;var p=s.split('-');var t=(h||'00:00').split(':');var d=new Date(+p[0],+p[1]-1,+p[2],+t[0]||0,+t[1]||0);return isNaN(d)?null:d}
+function fdate(s,opt){var d=typeof s==='string'?pd(s):s;if(!d||isNaN(d))return '';return d.toLocaleDateString('fr-FR',opt||{day:'numeric',month:'long',year:'numeric'})}
+function fshort(s){return fdate(s,{day:'numeric',month:'short'})}
+function ftime(d){return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function today(){return iso(new Date())}
+function age(s){var d=pd(s);if(!d)return '';var n=new Date();var a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a}
+function daysBetween(a,b){var x=new Date(a);x.setHours(0,0,0,0);var y=new Date(b);y.setHours(0,0,0,0);return Math.round((y-x)/DAY)}
+function nextOcc(r,from){
+  var start=pd(r.date,r.heure); if(!start)return null;
+  var end=r.fin?pd(r.fin,'23:59'):null;
+  if(r.rep==='none'||!r.rep)return start;
+  var step=r.rep==='weekly'?7:1;
+  if(from<=start)return start;
+  var n=Math.ceil((from-start)/(step*DAY)); var d=new Date(start.getTime());
+  d.setDate(d.getDate()+n*step);
+  if(end&&d>end)return null;
+  return d;
+}
+function upcoming(days){
+  var now=new Date(), lim=new Date(now.getTime()+days*DAY), out=[];
+  S.rappels.forEach(function(r){
+    if(r.fait&&(!r.rep||r.rep==='none'))return;
+    var d=nextOcc(r,new Date(now.getTime()-2*36e5));
+    if(d&&d<=lim)out.push({r:r,d:d});
+  });
+  return out.sort(function(a,b){return a.d-b.d});
+}
+function relDay(d){var n=daysBetween(new Date(),d);if(n===0)return 'Aujourd’hui';if(n===1)return 'Demain';if(n===-1)return 'Hier';if(n>1&&n<7)return 'Dans '+n+' jours';return fdate(d,{weekday:'long',day:'numeric',month:'long'})}
+function dt(date,heure){return date?fdate(date,{weekday:'short',day:'numeric',month:'short'})+(heure?' à '+heure.replace(':','h'):''):''}
+
+/* ---------- routeur ---------- */
+var VIEWS=['accueil','parcours','bilan','rappels','equipe','comprendre','donnees'];
+function route(){var h=(location.hash||'').slice(1);if(h.indexOf('resume=')===0){showReceived(h.slice(7));return}if(VIEWS.indexOf(h)<0)h='accueil';
+  $$('.view[data-view]').forEach(function(v){v.hidden=v.dataset.view!==h});
+  var tab=h==='bilan'?'parcours':h;
+  $$('.tab').forEach(function(t){if(t.dataset.tab===tab)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current')});
+  render(h); window.scrollTo(0,0);}
+window.addEventListener('hashchange',route);
+function rerender(){var h=(location.hash||'').slice(1);if(h.indexOf('resume=')===0)return;if(VIEWS.indexOf(h)<0)h='accueil';render(h)}
+
+function render(h){
+  renderHeader();
+  if(h==='accueil')renderHome();
+  if(h==='parcours')renderTents();
+  if(h==='bilan')renderBilan();
+  if(h==='rappels')renderRappels();
+  if(h==='equipe')renderContacts();
+  if(h==='comprendre')renderEduActions();
+  if(h==='donnees')renderData();
+}
+function patientName(){var p=S.patient;return [p.prenom,p.nom].filter(Boolean).join(' ')}
+function partnerName(){var p=S.patient;return [p.cPrenom,p.cNom].filter(Boolean).join(' ')}
+function renderHeader(){var p=S.patient;var s=p.prenom?(p.prenom+(p.cPrenom?' & '+p.cPrenom:'')):'';$('#hdr-sub').textContent=s||'Assistance médicale à la procréation'}
+
+/* ---------- icônes ---------- */
+var IC={
+  phone:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>',
+  wa:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>',
+  edit:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
+  cal:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
+  plus:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  check:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'
+};
+function callBtns(c,small){
+  var n=intl(c.pays,c.tel); if(!n)return '';
+  var s=small?' btn-sm':'';
+  var h='<a class="btn btn-primary'+s+'" href="tel:+'+n+'">'+IC.phone+'Appeler</a>';
+  if(c.wa)h+='<a class="btn btn-wa'+s+'" href="https://wa.me/'+n+'" target="_blank" rel="noopener">'+IC.wa+'WhatsApp</a>';
+  return h;
+}
+function roleLabel(c){var r=c.role==='Autre (préciser)'?'':(c.role||'');return [r,c.precision].filter(Boolean).join(' · ')}
+function urgentContact(){return S.contacts.filter(function(c){return c.urgence})[0]||S.contacts[0]}
+
+/* ---------- logique des tentatives ---------- */
+function tTitle(t){return (TSHORT[t.type]||'Tentative')+(t.numero?' n°'+t.numero:'')}
+function has(t,k){return !!t[k]}
+function keyEvents(t){
+  var E=[];
+  if(t.declDate)E.push({k:'decl',label:'Injection de déclenchement',d:pd(t.declDate,t.declHeure||'21:00'),date:t.declDate,heure:t.declHeure});
+  if(t.ponDate)E.push({k:'pon',label:'Ponction des ovocytes',d:pd(t.ponDate,t.ponHeure||'08:00'),date:t.ponDate,heure:t.ponHeure});
+  if(t.insDate)E.push({k:'ins',label:'Insémination',d:pd(t.insDate,t.insHeure||'09:00'),date:t.insDate,heure:t.insHeure});
+  if(t.trDate)E.push({k:'tr',label:'Transfert',d:pd(t.trDate,t.trHeure||'09:00'),date:t.trDate,heure:t.trHeure});
+  if(t.testDate)E.push({k:'test',label:'Test de grossesse (prise de sang)',d:pd(t.testDate,'08:00'),date:t.testDate,heure:''});
+  return E.filter(function(e){return e.d}).sort(function(a,b){return a.d-b.d});
+}
+function phase(t){
+  var now=new Date();
+  if(t.statut==='prevu')return 'Prévue'+(t.debut?' · début le '+fdate(t.debut):'');
+  if(t.statut==='termine')return RESULTS[t.resultat]&&t.resultat?RESULTS[t.resultat]:'Terminée';
+  var E={};keyEvents(t).forEach(function(e){E[e.k]=e.d});
+  if(t.resultat&&t.resultat!=='attente')return RESULTS[t.resultat];
+  if(E.test&&daysBetween(E.test,now)>=0)return daysBetween(E.test,now)===0?'Jour du test de grossesse':'Test de grossesse : résultat à noter';
+  if(E.tr&&now>=E.tr)return 'Attente du test · '+daysBetween(E.tr,now)+' j après le transfert'+(E.test?' · test '+relDay(E.test).toLowerCase():'');
+  if(E.ins&&now>=E.ins)return 'Attente du test · '+daysBetween(E.ins,now)+' j après l’insémination'+(E.test?' · test '+relDay(E.test).toLowerCase():'');
+  if(E.pon&&now>=E.pon)return 'Embryons au laboratoire'+(E.tr?' · transfert '+relDay(E.tr).toLowerCase():'');
+  if(E.decl&&now>=E.decl)return 'Déclenchement fait'+(E.pon?' · ponction '+relDay(E.pon).toLowerCase():E.ins?' · insémination '+relDay(E.ins).toLowerCase():'');
+  if(t.debut){var j=daysBetween(pd(t.debut),now)+1;if(j>=1)return (t.type==='tec'?'Préparation de l’utérus':'Stimulation')+' · J'+j;return 'Début '+relDay(pd(t.debut)).toLowerCase()}
+  return 'En cours';
+}
+function activeTents(){return S.tentatives.filter(function(t){return t.statut==='encours'})}
+function embryoStock(){var c=0,u=0;S.tentatives.forEach(function(t){c+=+t.congeles||0;u+=+t.decongeles||0});return c?{conge:c,used:u,left:Math.max(0,c-u)}:null}
+function medActiveOn(m,day){return m.debut&&m.debut<=day&&(!m.fin||m.fin>=day)}
+function todayMeds(){
+  var d=today(),L=[];
+  activeTents().forEach(function(t){t.meds.forEach(function(m){if(medActiveOn(m,d))L.push({t:t,m:m})})});
+  return L.sort(function(a,b){return (a.m.heure||'').localeCompare(b.m.heure||'')});
+}
+function medLabel(m){return m.nom+(m.dose?' '+m.dose:'')}
+function medCat(m){return (m.voie==='sc'||m.voie==='im')?'injection':'medicament'}
+function removeRappel(id){if(id)remove(S.rappels,id)}
+function upsertLinked(id,o){var r=id&&find(S.rappels,id);if(r){Object.assign(r,o);return r.id}o.id=uid();S.rappels.push(o);return o.id}
+function syncKeyReminders(t){
+  if(!t.autoR||typeof t.autoR!=='object')t.autoR={};
+  var want={};
+  if(t.autoRappels){
+    var lieu=t.lieu||'';
+    if(t.declDate)want.decl={titre:'Injection de déclenchement – heure exacte',cat:'injection',date:t.declDate,heure:t.declHeure||'21:00',avance:'30',lieu:'',notes:'Respectez l’heure exacte prescrite. Ponction prévue environ 36 h après.'};
+    if(t.ponDate)want.pon={titre:'Ponction des ovocytes',cat:'rdv',date:t.ponDate,heure:t.ponHeure||'08:00',avance:'1440',lieu:lieu,notes:'À jeun selon les consignes. Venir accompagnée. Recueil du sperme du conjoint le même jour si prévu.'};
+    if(t.insDate)want.ins={titre:'Insémination',cat:'rdv',date:t.insDate,heure:t.insHeure||'09:00',avance:'1440',lieu:lieu,notes:'Recueil du sperme du conjoint avant, selon les consignes du laboratoire.'};
+    if(t.trDate)want.tr={titre:'Transfert d’embryon',cat:'rdv',date:t.trDate,heure:t.trHeure||'09:00',avance:'1440',lieu:lieu,notes:'Vessie modérément pleine si demandé. Continuer la progestérone.'};
+    if(t.testDate)want.test={titre:'Prise de sang : test de grossesse (βhCG)',cat:'controle',date:t.testDate,heure:'08:00',avance:'1440',lieu:'Laboratoire',notes:'Continuer le traitement jusqu’au résultat.'};
+  }
+  ['decl','pon','ins','tr','test'].forEach(function(k){
+    if(want[k]){var o=want[k];o.rep='none';o.fin='';o.src=t.id;var old=t.autoR[k]&&find(S.rappels,t.autoR[k]);if(old&&old.date===o.date&&old.heure===o.heure){o.fait=old.fait}else o.fait=false;t.autoR[k]=upsertLinked(t.autoR[k],o)}
+    else if(t.autoR[k]){removeRappel(t.autoR[k]);delete t.autoR[k]}
+  });
+}
+function syncMedReminder(t,m){
+  if(m.rappel&&m.debut){m.rappelId=upsertLinked(m.rappelId,{titre:medLabel(m),cat:medCat(m),rep:'daily',date:m.debut,heure:m.heure||'20:00',fin:m.fin||'',avance:'0',lieu:'',notes:m.notes||'',src:t.id,medId:m.id})}
+  else if(m.rappelId){removeRappel(m.rappelId);delete m.rappelId}
+}
+function deleteTent(id){var t=find(S.tentatives,id);if(!t)return;Object.keys(t.autoR).forEach(function(k){removeRappel(t.autoR[k])});t.meds.forEach(function(m){removeRappel(m.rappelId)});remove(S.tentatives,id)}
+
+/* ---------- accueil ---------- */
+function renderHome(){
+  var p=S.patient, v=$('#v-accueil'), h='';
+  if(S.demo)h+='<div class="banner"><span class="grow"><b>Données d’exemple.</b> Effacez-les pour saisir votre propre parcours.</span><button class="btn btn-sm" data-act="clear-demo">Effacer l’exemple</button></div>';
+  h+=backupNagHTML();
+  var name=patientName();
+  if(!name&&!S.tentatives.length&&!S.contacts.length&&!S.bilan.length){
+    h+='<div class="card hello"><h1>Bienvenue</h1><p>Cette application vous accompagne pendant votre parcours d’assistance médicale à la procréation : bilan, tentatives, injections à l’heure, contrôles, résultats et numéros de votre équipe. Vos informations restent sur votre téléphone.</p><div class="row"><button class="btn btn-primary" data-act="edit-profil">Commencer : notre couple</button><button class="btn" data-act="demo">Voir un exemple</button></div></div>';
+  }else{
+    var id=[];
+    if(p.naissance)id.push(['Mon âge',age(p.naissance)+' ans']);
+    if(partnerName())id.push(['Conjoint',partnerName()+(p.cNaissance?', '+age(p.cNaissance)+' ans':'')]);
+    if(p.depuis)id.push(['Désir de grossesse depuis',p.depuis]);
+    if(p.indication)id.push(['Indication',p.indication]);
+    if(p.centre)id.push(['Centre',p.centre]);
+    if(p.dossier)id.push(['N° de dossier',p.dossier]);
+    var st=embryoStock(); if(st)id.push(['Embryons congelés',st.left+' restant'+(st.left>1?'s':'')]);
+    h+='<div class="card hello"><div class="card-head"><h1>'+(name?esc(name):'Notre couple')+'</h1><button class="btn btn-sm" data-act="edit-profil">'+IC.edit+'Modifier</button></div>'+
+      (id.length?'<div class="idgrid">'+id.map(function(x){return '<div><span class="label">'+x[0]+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div>':'<p class="muted">Complétez votre identité, celle de votre conjoint et l’indication.</p>')+'</div>';
+  }
+  // tentative en cours
+  var A=activeTents();
+  A.forEach(function(t){
+    var next=keyEvents(t).filter(function(e){return e.d>new Date(Date.now()-2*36e5)})[0];
+    h+='<div class="card" style="--tc:var(--t-'+esc(t.type)+')"><div class="card-head"><h2>'+esc(tTitle(t))+'</h2><a class="btn btn-sm btn-ghost" href="#parcours">Détails</a></div>'+
+      '<div class="phase">'+esc(phase(t))+'</div>'+
+      (next?'<p><span class="label">Prochaine étape</span><br><b>'+esc(next.label)+'</b> · '+esc(relDay(next.d))+(next.heure?' à '+esc(next.heure.replace(':','h')):'')+'</p>':'')+
+      '<div class="row"><button class="btn btn-sm" data-act="add-suivi" data-id="'+t.id+'">'+IC.plus+'Contrôle</button><button class="btn btn-sm" data-act="add-med" data-id="'+t.id+'">'+IC.plus+'Médicament</button></div></div>';
+  });
+  // médicaments du jour
+  var M=todayMeds(), d=today();
+  if(M.length){
+    var done=M.filter(function(o){return o.m.faits[d]}).length;
+    h+='<div class="card"><div class="card-head"><h2>Aujourd’hui</h2><span class="chip '+(done===M.length?'st-good':'st-prevu')+'">'+done+' / '+M.length+' fait'+(done>1?'s':'')+'</span></div><div class="today">'+
+      M.map(function(o){var f=o.m.faits[d];return '<div class="line'+(f?' ok':'')+'"><div class="grow"><b>'+esc(o.m.heure?o.m.heure.replace(':','h')+' · ':'')+esc(medLabel(o.m))+'</b><br><span class="small muted">'+esc(VOIES[o.m.voie]||'')+(o.m.notes?' · '+esc(o.m.notes):'')+'</span></div><button class="btn btn-sm'+(f?' btn-ok':' btn-primary')+'" data-act="med-done" data-tid="'+o.t.id+'" data-id="'+o.m.id+'">'+(f?IC.check+'Fait':'Fait ?')+'</button></div>'}).join('')+
+      '</div></div>';
+  }
+  // rappels à venir
+  var up=upcoming(30).slice(0,4);
+  h+='<div class="card"><div class="card-head"><h2>Prochains rappels</h2><a class="btn btn-sm btn-ghost" href="#rappels">Tout voir</a></div>';
+  h+=up.length?'<div class="rlist">'+up.map(rItemHTML).join('')+'</div>':'<p class="muted">Aucun rappel dans les 30 prochains jours. <a href="#rappels">Ajouter un rappel</a></p>';
+  h+='</div>';
+  if(!A.length){
+    h+='<div class="card"><div class="card-head"><h2>Mes tentatives</h2><a class="btn btn-sm btn-ghost" href="#parcours">Tout voir</a></div>'+
+      (S.tentatives.length?'<p class="muted">Aucune tentative en cours. '+S.tentatives.length+' tentative(s) enregistrée(s).</p>':'<p class="muted">Aucune tentative enregistrée.</p>')+
+      '<div class="row"><button class="btn btn-primary btn-sm" data-act="add-tent">'+IC.plus+'Nouvelle tentative</button><a class="btn btn-sm" href="#bilan">Mon bilan</a></div></div>';
+  }
+  // urgence
+  var c=urgentContact();
+  h+='<div class="urgent"><h2>Ventre qui gonfle, douleur forte, essoufflement ?</h2><p>Après un déclenchement ou une ponction, ces signes peuvent annoncer une hyperstimulation. Appelez votre équipe sans attendre.</p>'+
+      (c?'<p class="small"><b>'+esc(c.nom)+'</b> · '+esc(roleLabel(c))+' · <span style="user-select:all">'+esc(prettyIntl(c.pays,c.tel))+'</span></p><div class="row">'+callBtns(c)+'</div>':'<div class="row"><a class="btn" href="#equipe">Ajouter le numéro de mon équipe</a></div>')+
+     '<a href="#comprendre" class="small">Tous les signes qui doivent faire appeler</a></div>';
+  v.innerHTML=h;
+}
+function backupNagHTML(){
+  if(!S.changedAt||S.demo)return '';
+  var now=Date.now(), last=S.lastBackup?new Date(S.lastBackup).getTime():0, changed=new Date(S.changedAt).getTime();
+  if(last>=changed)return '';
+  if(S.snoozeUntil&&now<S.snoozeUntil)return '';
+  if(last&&now-last<15*DAY)return '';
+  if(!last&&now-changed<DAY)return '';
+  return '<div class="banner"><span class="grow"><b>Pensez à sauvegarder.</b> '+(last?'Dernière sauvegarde le '+fdate(new Date(last))+'.':'Vous n’avez encore jamais sauvegardé.')+' En cas de perte ou de changement de téléphone, la sauvegarde permet de tout retrouver.</span><button class="btn btn-sm btn-primary" data-act="backup">Sauvegarder</button><button class="btn btn-sm btn-ghost" data-act="snooze-backup">Plus tard</button></div>';
+}
+
+/* ---------- tentatives ---------- */
+function resChip(t){if(!t.resultat)return '';return '<span class="chip '+(RES_TONE[t.resultat]||'')+'">'+esc(RESULTS[t.resultat])+'</span>'}
+function tItemHTML(t){
+  var meta=[];
+  if(t.debut)meta.push('<span>'+IC.cal+' J1 le '+esc(fdate(t.debut))+'</span>');
+  if(t.protocole)meta.push('<span>'+esc(t.protocole)+'</span>');
+  if(t.lieu)meta.push('<span>'+esc(t.lieu)+'</span>');
+  if(t.medecin)meta.push('<span>'+esc(t.medecin)+'</span>');
+  var E=keyEvents(t);
+  var kv=E.map(function(e){return ['label',e.label,dt(e.date,e.heure)]});
+  var lab=[];
+  if(t.ovocytes)lab.push(['Ovocytes recueillis',t.ovocytes]);
+  if(t.matures)lab.push(['Ovocytes mûrs',t.matures]);
+  if(t.embryons)lab.push(['Embryons obtenus',t.embryons]);
+  if(t.decongeles)lab.push(['Embryons décongelés',t.decongeles]);
+  if(t.transferes)lab.push(['Transférés',t.transferes+(t.stade?' · '+t.stade:'')]);
+  if(t.congeles)lab.push(['Congelés',t.congeles]);
+  if(t.sperme)lab.push(['Sperme',t.sperme]);
+  if(t.hcg)lab.push(['βhCG',t.hcg]);
+  var meds=t.meds.slice().sort(function(a,b){return (a.debut||'').localeCompare(b.debut||'')});
+  var suivi=t.suivi.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+  var open=t.statut==='encours';
+  var h='<article class="titem" style="--tc:var(--t-'+esc(t.type)+')"><div class="bar"></div><div class="body">'+
+    '<div class="card-head"><span class="ttype">'+esc(TYPES[t.type]||'Tentative')+'</span><span class="row" style="gap:6px"><span class="chip st-'+esc(t.statut)+'">'+esc(STATUTS[t.statut]||'')+'</span>'+resChip(t)+'</span></div>'+
+    '<h3>'+esc(tTitle(t))+'</h3>'+
+    (t.statut==='encours'?'<div class="phase">'+esc(phase(t))+'</div>':'')+
+    (meta.length?'<div class="meta">'+meta.join('')+'</div>':'')+
+    (kv.length?'<div class="kv">'+kv.map(function(x){return '<div><span class="label">'+esc(x[1])+'</span><b>'+esc(x[2])+'</b></div>'}).join('')+'</div>':'')+
+    '<details'+(open?' open':'')+'><summary><span class="more">Afficher traitement, contrôles et résultats</span><span class="less">Masquer le détail</span></summary><div>'+
+    // médicaments
+    '<div class="sub"><div class="sub-head"><span class="label">Traitement ('+meds.length+')</span><button class="btn btn-sm" data-act="add-med" data-id="'+t.id+'">'+IC.plus+'Médicament</button></div>'+
+    (meds.length?meds.map(function(m){var n=Object.keys(m.faits||{}).length;return '<div class="line"><div class="grow"><b>'+esc(medLabel(m))+'</b><br><span class="small muted">'+esc([VOIES[m.voie],m.heure?m.heure.replace(':','h'):'',m.debut?'du '+fshort(m.debut)+(m.fin?' au '+fshort(m.fin):''):''].filter(Boolean).join(' · '))+(n?' · '+n+' prise(s) cochée(s)':'')+(m.rappelId?' · rappel actif':'')+'</span>'+(m.notes?'<br><span class="small">'+esc(m.notes)+'</span>':'')+'</div><button class="btn btn-sm btn-ghost" data-act="edit-med" data-tid="'+t.id+'" data-id="'+m.id+'" aria-label="Modifier">'+IC.edit+'</button></div>'}).join(''):'<p class="small muted">Ajoutez chaque médicament de l’ordonnance : l’application vous le rappelle chaque jour.</p>')+
+    '</div>'+
+    calendarHTML(t)+
+    // contrôles
+    '<div class="sub"><div class="sub-head"><span class="label">Contrôles ('+suivi.length+')</span><button class="btn btn-sm" data-act="add-suivi" data-id="'+t.id+'">'+IC.plus+'Contrôle</button></div>'+
+    (suivi.length?suivi.map(function(s){var j=t.debut&&s.date?daysBetween(pd(t.debut),pd(s.date))+1:null;var vals=[s.follicules?'Follicules : '+s.follicules:'',s.endometre?'Endomètre '+s.endometre+' mm':'',s.e2?'E2 '+s.e2:'',s.lh?'LH '+s.lh:'',s.p4?'P4 '+s.p4:''].filter(Boolean);
+      return '<div class="line"><div class="grow"><b>'+esc(fshort(s.date))+(j&&j>0?' · J'+j:'')+'</b> <span class="small muted">'+esc(SUIVI_T[s.type]||'')+'</span>'+(vals.length?'<br><span class="small">'+esc(vals.join(' · '))+'</span>':'')+(s.consigne?'<br><span class="small"><b>Consigne :</b> '+esc(s.consigne)+'</span>':'')+(s.notes?'<br><span class="small muted">'+esc(s.notes)+'</span>':'')+'</div><button class="btn btn-sm btn-ghost" data-act="edit-suivi" data-tid="'+t.id+'" data-id="'+s.id+'" aria-label="Modifier">'+IC.edit+'</button></div>'}).join(''):'<p class="small muted">Notez chaque échographie et prise de sang, avec la consigne donnée.</p>')+
+    '</div>'+
+    (lab.length?'<div class="sub"><span class="label">Laboratoire et résultat</span><div class="kv">'+lab.map(function(x){return '<div><span class="label">'+esc(x[0])+'</span><b>'+esc(x[1])+'</b></div>'}).join('')+'</div></div>':'')+
+    (t.notes?'<div class="notes">'+esc(t.notes)+'</div>':'')+
+    '</div></details>'+
+    '<div class="row"><button class="btn btn-sm" data-act="edit-tent" data-id="'+t.id+'">'+IC.edit+'Modifier / résultat</button><button class="btn btn-sm btn-ghost" data-act="del-tent" data-id="'+t.id+'">Supprimer</button></div>'+
+    '</div></article>';
+  return h;
+}
+function medDays(t){
+  var meds=t.meds.filter(function(m){return m.debut});if(!meds.length)return [];
+  var start=meds.reduce(function(a,m){return m.debut<a?m.debut:a},meds[0].debut);
+  var cap=t.testDate||iso(new Date(Math.max(Date.now(),pd(start).getTime())+7*DAY));
+  var end=meds.reduce(function(a,m){var f=m.fin||cap;return f>a?f:a},start);
+  var out=[],d=pd(start),e=pd(end),n=0;
+  while(d<=e&&n<120){var k=iso(d);var L=meds.filter(function(m){return medActiveOn(m,k)}).sort(function(a,b){return (a.heure||'').localeCompare(b.heure||'')});if(L.length)out.push({day:k,meds:L});d=new Date(d.getTime()+DAY+36e5);d.setHours(0,0,0,0);n++}
+  return out;
+}
+function calendarHTML(t){
+  var D=medDays(t);if(!D.length)return '';
+  var td=today();
+  return '<div class="sub"><span class="label">Jour par jour ('+D.length+' jours)</span><div class="cal">'+D.map(function(x){
+    var j=t.debut?daysBetween(pd(t.debut),pd(x.day))+1:null,past=x.day<=td;
+    return '<div class="cday'+(x.day===td?' now':'')+'"><div class="cdate"><b>'+esc(fdate(x.day,{weekday:'short',day:'numeric',month:'short'}))+'</b>'+(j&&j>0?'<span>J'+j+'</span>':'')+(x.day===td?'<span class="chip st-encours">Aujourd’hui</span>':'')+'</div>'+
+      x.meds.map(function(m){var f=m.faits&&m.faits[x.day];return '<div class="cmed"><span class="grow">'+esc(m.heure?m.heure.replace(':','h')+' · ':'')+esc(medLabel(m))+'</span>'+(past?'<button class="btn btn-sm'+(f?' btn-ok':'')+'" data-act="med-day" data-tid="'+t.id+'" data-id="'+m.id+'" data-day="'+x.day+'">'+(f?IC.check+'Fait':'Fait ?')+'</button>':'<span class="small muted">à venir</span>')+'</div>'}).join('')+'</div>'}).join('')+'</div></div>';
+}
+function tentSort(a,b){var o={encours:0,prevu:1,termine:2};return (o[a.statut]-o[b.statut])||(b.debut||'').localeCompare(a.debut||'')}
+function renderTents(){
+  var L=S.tentatives.slice().sort(tentSort);
+  var st=embryoStock();
+  var h=st?'<div class="banner"><span class="grow"><b>Embryons congelés : '+st.left+' restant'+(st.left>1?'s':'')+'</b> ('+st.conge+' congelé'+(st.conge>1?'s':'')+(st.used?', '+st.used+' décongelé'+(st.used>1?'s':''):'')+'). À confirmer avec le laboratoire.</span></div>':'';
+  h+=L.length?L.map(tItemHTML).join(''):
+    '<div class="empty"><p>Aucune tentative enregistrée.</p><p class="small">Ajoutez chaque tentative : insémination, FIV, ICSI, transfert d’embryons congelés…</p><button class="btn btn-primary" data-act="add-tent">Nouvelle tentative</button></div>';
+  $('#tent-list').innerHTML=h;
+}
+
+/* ---------- bilan ---------- */
+function examLabel(b){var e=b.examen==='Autre examen (préciser)'?'':(b.examen||'');return [e,b.precision].filter(Boolean).join(' · ')||'Examen'}
+function renderBilan(){
+  var h='';
+  ['femme','homme','couple'].forEach(function(q){
+    var L=S.bilan.filter(function(b){return (b.qui||'femme')===q}).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+    if(!L.length)return;
+    var who=q==='femme'?(S.patient.prenom||'Moi'):q==='homme'?(S.patient.cPrenom||'Mon conjoint'):'Le couple';
+    h+='<div class="bgroup"><h2>'+esc(who)+'</h2>'+L.map(function(b){
+      return '<div class="bitem"><div class="card-head"><h3>'+esc(examLabel(b))+'</h3><span class="small muted">'+esc(b.date?fdate(b.date):'')+'</span></div>'+(b.resultat?'<span class="res">'+esc(b.resultat)+'</span>':'')+(b.notes?'<div class="notes">'+esc(b.notes)+'</div>':'')+
+        '<div class="row"><button class="btn btn-sm" data-act="edit-bilan" data-id="'+b.id+'">'+IC.edit+'Modifier</button><button class="btn btn-sm btn-ghost" data-act="del-bilan" data-id="'+b.id+'">Supprimer</button></div></div>'}).join('')+'</div>';
+  });
+  $('#bilan-list').innerHTML=h||'<div class="empty"><p>Aucun examen enregistré.</p><p class="small">Notez les résultats de votre bilan et de celui de votre conjoint : AMH, échographie, hystérosalpingographie, spermogramme, sérologies…</p><button class="btn btn-primary" data-act="add-bilan">Ajouter un examen</button></div>';
+}
+
+/* ---------- rappels ---------- */
+function rItemHTML(o){
+  var r=o.r,d=o.d, now=new Date(), due=d&&d-now<36e5*2&&d-now>-36e5*2;
+  var src=r.src&&find(S.tentatives,r.src);
+  var sub=[RCATS[r.cat]||'', REPS[r.rep]||'', r.lieu||'', src?tTitle(src):''].filter(Boolean).join(' · ');
+  return '<article class="ritem'+(due?' due':'')+(o.done?' done':'')+'"><div class="rdate"><span>'+(d?d.toLocaleDateString('fr-FR',{month:'short'}).replace('.',''):'')+'</span><b>'+(d?d.getDate():'–')+'</b><span>'+(d?ftime(d):'')+'</span></div>'+
+    '<div class="body"><h3>'+esc(r.titre)+'</h3><span class="muted small">'+(d?esc(relDay(d))+' · ':'')+esc(sub)+'</span>'+(r.notes&&o.full?'<div class="notes">'+esc(r.notes)+'</div>':'')+
+    (o.full?'<div class="row">'+((!r.rep||r.rep==='none')?'<button class="btn btn-sm" data-act="done-rappel" data-id="'+r.id+'">'+(r.fait?'Remettre':'Fait')+'</button>':'')+'<button class="btn btn-sm" data-act="ics" data-id="'+r.id+'">'+IC.cal+'Agenda</button><button class="btn btn-sm" data-act="edit-rappel" data-id="'+r.id+'">'+IC.edit+'Modifier</button><button class="btn btn-sm btn-ghost" data-act="del-rappel" data-id="'+r.id+'">Supprimer</button></div>':'')+
+    '</div></article>';
+}
+function renderRappels(){
+  var now=new Date(), act=[], past=[];
+  S.rappels.forEach(function(r){
+    var single=!r.rep||r.rep==='none';
+    var d=nextOcc(r,new Date(now.getTime()-2*36e5));
+    if(single&&(r.fait||(d&&d<now-2*36e5)))past.push({r:r,d:pd(r.date,r.heure),full:true,done:true});
+    else if(!d)past.push({r:r,d:null,full:true,done:true});
+    else act.push({r:r,d:d,full:true});
+  });
+  act.sort(function(a,b){return a.d-b.d}); past.sort(function(a,b){return (b.d||0)-(a.d||0)});
+  var h='';
+  h+=act.length?act.map(rItemHTML).join(''):'<div class="empty"><p>Aucun rappel à venir.</p><p class="small">Les médicaments et les dates clés de vos tentatives créent leurs rappels automatiquement.</p><button class="btn btn-primary" data-act="add-rappel">Ajouter un rappel</button></div>';
+  if(past.length)h+='<details class="card flat"><summary class="label" style="cursor:pointer">Passés ou faits ('+past.length+')</summary><div class="rlist" style="margin-top:10px">'+past.map(rItemHTML).join('')+'</div></details>';
+  $('#rappel-list').innerHTML=h;
+  renderNotifCard();
+}
+function notifState(){if(!('Notification' in window))return 'na';return Notification.permission}
+function renderNotifCard(){
+  var st=notifState(), h='';
+  if(st==='granted')h='<div class="card-head"><h3>Notifications activées</h3><span class="chip st-encours">Actives</span></div><p class="small muted">Vous serez prévenue quand l’application est ouverte. Pour une alarme qui sonne même téléphone verrouillé (indispensable pour le déclenchement), touchez <b>Agenda</b> sur le rappel : il s’ajoute à l’agenda du téléphone.</p>';
+  else if(st==='denied')h='<h3>Notifications bloquées</h3><p class="small muted">Autorisez-les dans les réglages du navigateur, ou touchez <b>Agenda</b> sur chaque rappel pour l’ajouter à l’agenda du téléphone, qui sonnera à l’heure.</p>';
+  else if(st==='na')h='<h3>Alarmes</h3><p class="small muted">Touchez <b>Agenda</b> sur un rappel pour l’ajouter à l’agenda de votre téléphone : il sonnera à l’heure, même application fermée.</p>';
+  else h='<div class="card-head"><h3>Être prévenue</h3><button class="btn btn-sm btn-primary" data-act="notif">Activer les notifications</button></div><p class="small muted">Pour une alarme fiable même application fermée, touchez aussi <b>Agenda</b> sur chaque rappel important, surtout l’injection de déclenchement.</p>';
+  $('#notif-card').innerHTML=h;
+}
+function checkDue(){
+  if(notifState()!=='granted')return;
+  var now=Date.now();
+  S.rappels.forEach(function(r){
+    if(r.fait)return;
+    var d=nextOcc(r,new Date(now-6*36e5)); if(!d)return;
+    var at=d.getTime()-(+r.avance||0)*6e4;
+    var k=r.id+'@'+d.getTime();
+    if(now>=at&&now-at<6*36e5&&!S.notified[k]){
+      S.notified[k]=1;
+      var body=(RCATS[r.cat]||'')+' · '+relDay(d)+' à '+ftime(d)+(r.lieu?' · '+r.lieu:'');
+      try{
+        if(navigator.serviceWorker&&navigator.serviceWorker.controller){navigator.serviceWorker.ready.then(function(reg){reg.showNotification(r.titre,{body:body,tag:k})})}
+        else new Notification(r.titre,{body:body,tag:k});
+      }catch(e){}
+      save(false);
+    }
+  });
+}
+function icsEsc(s){return String(s||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function icsDate(d){return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'T'+String(d.getHours()).padStart(2,'0')+String(d.getMinutes()).padStart(2,'0')+'00'}
+function makeICS(r){
+  var st=pd(r.date,r.heure), now=new Date();
+  var stamp=now.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Mon Parcours AMP//FR','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+r.id+'@parcours-amp','DTSTAMP:'+stamp,'DTSTART:'+icsDate(st),'DURATION:PT30M','SUMMARY:'+icsEsc(r.titre)];
+  if(r.lieu)L.push('LOCATION:'+icsEsc(r.lieu));
+  if(r.notes)L.push('DESCRIPTION:'+icsEsc(r.notes));
+  if(r.rep==='daily'||r.rep==='weekly')L.push('RRULE:FREQ='+(r.rep==='daily'?'DAILY':'WEEKLY')+(r.fin?';UNTIL='+r.fin.replace(/-/g,'')+'T235900':''));
+  L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(r.titre),'TRIGGER:-PT'+(+r.avance||0)+'M','END:VALARM','END:VEVENT','END:VCALENDAR');
+  return L.join('\r\n');
+}
+
+/* ---------- contacts ---------- */
+function renderContacts(){
+  var L=S.contacts.slice().sort(function(a,b){return (b.urgence?1:0)-(a.urgence?1:0)});
+  $('#contact-list').innerHTML=L.length?L.map(function(c){
+    var ini=(c.nom||'?').replace(/^(Dr|Pr|Mme|M\.)\s+/i,'').split(/\s+/).map(function(w){return w.charAt(0)}).join('').slice(0,2).toUpperCase();
+    return '<article class="contact'+(c.urgence?' prim':'')+'"><div class="row" style="flex-wrap:nowrap"><div class="avatar">'+esc(ini)+'</div><div style="min-width:0" class="grow"><h3>'+esc(c.nom)+'</h3><span class="muted small">'+esc(roleLabel(c))+'</span></div>'+(c.urgence?'<span class="chip st-bad">Urgence</span>':'')+'</div>'+
+      '<div class="num">'+flag(c.pays||'SN')+' '+esc(prettyIntl(c.pays,c.tel))+'</div>'+
+      (c.horaires?'<span class="small muted">'+esc(c.horaires)+'</span>':'')+
+      (c.email?'<a class="small" href="mailto:'+esc(c.email)+'">'+esc(c.email)+'</a>':'')+
+      '<div class="row">'+callBtns(c)+'</div>'+
+      '<div class="row"><button class="btn btn-sm" data-act="edit-contact" data-id="'+c.id+'">'+IC.edit+'Modifier</button><button class="btn btn-sm btn-ghost" data-act="copy-num" data-id="'+c.id+'">Copier le numéro</button><button class="btn btn-sm btn-ghost" data-act="del-contact" data-id="'+c.id+'">Supprimer</button></div></article>';
+  }).join(''):'<div class="empty" style="grid-column:1/-1"><p>Aucun contact enregistré.</p><p class="small">Ajoutez votre gynécologue AMP, la sage-femme ou l’infirmière de coordination, le laboratoire de FIV, le psychologue… avec leur pays et leur numéro.</p><button class="btn btn-primary" data-act="add-contact">Ajouter un contact</button></div>';
+}
+function renderEduActions(){var c=urgentContact();$('#edu-urgent-actions').innerHTML=c?callBtns(c):'<a class="btn" href="#equipe">Ajouter le numéro de mon équipe</a>'}
+
+/* ---------- résumé ---------- */
+function tentLines(t,full){
+  var L=[];
+  L.push('• '+tTitle(t)+' — '+(STATUTS[t.statut]||'')+(t.resultat?' · '+RESULTS[t.resultat]:''));
+  var a=[t.debut?'J1 '+fdate(t.debut):'',t.protocole,t.lieu,t.medecin].filter(Boolean).join(' · ');if(a)L.push('  '+a);
+  keyEvents(t).forEach(function(e){L.push('  '+e.label+' : '+dt(e.date,e.heure))});
+  var lab=[t.ovocytes?t.ovocytes+' ovocytes':'',t.matures?t.matures+' mûrs':'',t.embryons?t.embryons+' embryons':'',t.decongeles?t.decongeles+' décongelés':'',t.transferes?t.transferes+' transféré(s)'+(t.stade?' '+t.stade:''):'',t.congeles?t.congeles+' congelé(s)':'',t.hcg?'βhCG '+t.hcg:''].filter(Boolean);
+  if(lab.length)L.push('  '+lab.join(', '));
+  if(full&&t.meds.length)L.push('  Traitement : '+t.meds.map(function(m){return medLabel(m)+(m.debut?' ('+fshort(m.debut)+(m.fin?'–'+fshort(m.fin):'')+')':'')}).join(' ; '));
+  if(full&&t.suivi.length){var s=t.suivi.slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')})[0];L.push('  Dernier contrôle '+fshort(s.date)+' : '+[s.follicules,s.endometre?'endomètre '+s.endometre+' mm':'',s.e2?'E2 '+s.e2:'',s.lh?'LH '+s.lh:'',s.p4?'P4 '+s.p4:''].filter(Boolean).join(', '))}
+  if(full&&t.notes)L.push('  Notes : '+t.notes.replace(/\n/g,' / '));
+  return L;
+}
+function summaryText(){
+  var p=S.patient, L=[], name=patientName()||'Patiente';
+  L.push('RÉSUMÉ DU PARCOURS D’AMP');
+  L.push(name+(p.naissance?' · née le '+fdate(p.naissance)+' ('+age(p.naissance)+' ans)':'')+(p.groupe?' · groupe '+p.groupe:''));
+  if(p.tel)L.push('Tél. : '+prettyIntl(p.telPays||'SN',p.tel));
+  if(partnerName())L.push('Conjoint : '+partnerName()+(p.cNaissance?' · né le '+fdate(p.cNaissance)+' ('+age(p.cNaissance)+' ans)':'')+(p.cGroupe?' · groupe '+p.cGroupe:'')+(p.cTel?' · '+prettyIntl(p.cTelPays||'SN',p.cTel):''));
+  L.push('');
+  var c=[];if(p.depuis)c.push('Désir de grossesse depuis '+p.depuis);if(p.typeInf)c.push('Infertilité '+p.typeInf);if(p.indication)c.push('Indication : '+p.indication);if(p.centre)c.push('Centre : '+p.centre+(p.dossier?' · dossier n° '+p.dossier:''));
+  if(c.length){L.push('— COUPLE');L=L.concat(c);L.push('')}
+  var a=[];if(p.cycle)a.push('Cycles : '+p.cycle);if(p.grossesses)a.push('Grossesses antérieures : '+p.grossesses);if(p.antecedents)a.push('Antécédents : '+p.antecedents);if(p.allergies)a.push('Allergies : '+p.allergies);if(p.medicaments)a.push('Médicaments habituels : '+p.medicaments.replace(/\n/g,', '));if(p.cAntecedents)a.push('Conjoint : '+p.cAntecedents);
+  if(a.length){L.push('— ANTÉCÉDENTS');L=L.concat(a);L.push('')}
+  if(S.bilan.length){L.push('— BILAN');['femme','homme','couple'].forEach(function(q){S.bilan.filter(function(b){return (b.qui||'femme')===q}).sort(function(x,y){return (x.date||'').localeCompare(y.date||'')}).forEach(function(b){L.push('• ['+(q==='femme'?'F':q==='homme'?'H':'Couple')+'] '+examLabel(b)+(b.date?' ('+fdate(b.date)+')':'')+(b.resultat?' : '+b.resultat:''))})});L.push('')}
+  var T=S.tentatives.slice().sort(function(x,y){return (x.debut||'').localeCompare(y.debut||'')});
+  if(T.length){L.push('— TENTATIVES');T.forEach(function(t){L=L.concat(tentLines(t,true))});L.push('')}
+  var st=embryoStock();if(st){L.push('Embryons congelés restants (déclaratif) : '+st.left);L.push('')}
+  var U=upcoming(60);
+  if(U.length){L.push('— PROCHAINS RENDEZ-VOUS');U.filter(function(o){return o.r.rep==='none'||!o.r.rep}).slice(0,8).forEach(function(o){L.push('• '+fdate(o.d,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' '+ftime(o.d)+' : '+o.r.titre)});L.push('')}
+  if(S.contacts.length){L.push('— ÉQUIPE');S.contacts.forEach(function(c){L.push('• '+c.nom+(roleLabel(c)?' ('+roleLabel(c)+')':'')+' : '+prettyIntl(c.pays,c.tel)+(c.email?' · '+c.email:''))});L.push('')}
+  L.push('Résumé établi par la patiente avec « '+APP_NAME+' » le '+fdate(new Date())+'. Informations déclaratives, à vérifier avec le dossier médical.');
+  return L.join('\n');
+}
+function fileName(ext){var n=(patientName()||'patiente').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase();return 'parcours-amp-'+n+'-'+iso(new Date())+'.'+ext}
+function download(name,content,type){
+  try{var b=new Blob([content],{type:type});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);return true}catch(e){return false}
+}
+function shareFile(name,content,type,title,text){
+  try{
+    var f=new File([content],name,{type:type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],title:title,text:text}).then(function(){return true},function(e){return e&&e.name==='AbortError'?'abort':false})}
+  }catch(e){}
+  return Promise.resolve(false);
+}
+function showSummary(){
+  var t=summaryText(); $('#summary-text').textContent=t; $('#summary-panel').hidden=false;
+  var subj='Résumé de parcours d’AMP — '+(patientName()||'patiente');
+  $('#sum-mail').href='mailto:?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(t);
+  $('#sum-wa').href='https://wa.me/?text='+encodeURIComponent(t);
+  $('#sum-sms').href='sms:?&body='+encodeURIComponent(t);
+}
+function shareSummary(){
+  var t=summaryText(), title='Résumé de parcours d’AMP';
+  showSummary();
+  if(navigator.share){
+    shareFile(fileName('html'),ficheHTML(true),'text/html',title,t.split('\n').slice(0,2).join('\n')).then(function(ok){
+      if(ok===true||ok==='abort')return;
+      navigator.share({title:title,text:t}).catch(function(){});
+    });
+  }else{toast('Choisissez Mail, WhatsApp ou SMS ci-dessous');$('#summary-panel').scrollIntoView({behavior:'smooth',block:'center'})}
+}
+function copyText(t,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast(msg||'Copié')},function(){fallbackCopy(t,msg)})}else fallbackCopy(t,msg);
+}
+function fallbackCopy(t,msg){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg||'Copié')}catch(e){toast('Sélectionnez le texte pour le copier')}ta.remove()}
+
+/* ---------- fiche imprimable ---------- */
+function ficheHTML(standalone){
+  var p=S.patient, name=patientName()||'Patiente';
+  var rows=function(a){return a.filter(function(x){return x[1]}).map(function(x){return '<tr><th>'+x[0]+'</th><td>'+esc(x[1])+'</td></tr>'}).join('')};
+  var h='<h1>Parcours d’AMP — '+esc(name)+'</h1><p>Fiche établie le '+fdate(new Date())+'</p>';
+  h+='<h2>Couple</h2><table>'+rows([['Patiente',name+(p.naissance?' · née le '+fdate(p.naissance)+' ('+age(p.naissance)+' ans)':'')],['Téléphone',p.tel?prettyIntl(p.telPays||'SN',p.tel):''],['Groupe sanguin',p.groupe],['Allergies',p.allergies],['Cycles',p.cycle],['Grossesses antérieures',p.grossesses],['Antécédents',p.antecedents],['Médicaments habituels',p.medicaments],['Conjoint',partnerName()?(partnerName()+(p.cNaissance?' · né le '+fdate(p.cNaissance)+' ('+age(p.cNaissance)+' ans)':'')+(p.cGroupe?' · groupe '+p.cGroupe:'')+(p.cTel?' · '+prettyIntl(p.cTelPays||'SN',p.cTel):'')):''],['Antécédents du conjoint',p.cAntecedents],['Désir de grossesse depuis',p.depuis],['Infertilité',p.typeInf],['Indication',p.indication],['Centre d’AMP',p.centre],['N° de dossier',p.dossier]])+'</table>';
+  if(S.bilan.length)h+='<h2>Bilan</h2><table><tr><th>Pour</th><th>Examen</th><th>Date</th><th>Résultat</th></tr>'+S.bilan.slice().sort(function(a,b){return ((a.qui||'')+(a.date||'')).localeCompare((b.qui||'')+(b.date||''))}).map(function(b){return '<tr><td>'+esc(QUI[b.qui]||'')+'</td><td>'+esc(examLabel(b))+'</td><td>'+esc(b.date?fdate(b.date):'')+'</td><td>'+esc([b.resultat,b.notes].filter(Boolean).join(' · '))+'</td></tr>'}).join('')+'</table>';
+  var T=S.tentatives.slice().sort(function(a,b){return (a.debut||'').localeCompare(b.debut||'')});
+  if(T.length){h+='<h2>Tentatives</h2>';T.forEach(function(t){
+    h+='<h3>'+esc(tTitle(t))+' — '+esc(STATUTS[t.statut]||'')+(t.resultat?' · '+esc(RESULTS[t.resultat]):'')+'</h3><table>'+rows([['Technique',TYPES[t.type]],['Début (J1)',t.debut?fdate(t.debut):''],['Protocole',t.protocole],['Centre / médecin',[t.lieu,t.medecin].filter(Boolean).join(' · ')]].concat(keyEvents(t).map(function(e){return [e.label,dt(e.date,e.heure)]})).concat([['Ovocytes recueillis / mûrs',[t.ovocytes,t.matures].filter(Boolean).join(' / ')],['Embryons obtenus',t.embryons],['Embryons décongelés',t.decongeles],['Embryons transférés',t.transferes?t.transferes+(t.stade?' · '+t.stade:''):''],['Embryons congelés',t.congeles],['Sperme',t.sperme],['βhCG',t.hcg],['Traitement',t.meds.map(function(m){return medLabel(m)+(m.debut?' ('+fshort(m.debut)+(m.fin?'–'+fshort(m.fin):'')+')':'')}).join(' ; ')],['Notes',t.notes]]))+'</table>';
+    if(t.suivi.length)h+='<table><tr><th>Contrôle</th><th>Follicules</th><th>Endomètre</th><th>E2 / LH / P4</th><th>Consigne</th></tr>'+t.suivi.slice().sort(function(a,b){return (a.date||'').localeCompare(b.date||'')}).map(function(s){return '<tr><td>'+esc(fshort(s.date))+'</td><td>'+esc(s.follicules)+'</td><td>'+esc(s.endometre?s.endometre+' mm':'')+'</td><td>'+esc([s.e2,s.lh,s.p4].map(function(x){return x||'–'}).join(' / '))+'</td><td>'+esc(s.consigne)+'</td></tr>'}).join('')+'</table>';
+  })}
+  var st=embryoStock();if(st)h+='<p><b>Embryons congelés restants (déclaratif) :</b> '+st.left+'</p>';
+  var U=upcoming(60).filter(function(o){return o.r.rep==='none'||!o.r.rep});
+  if(U.length)h+='<h2>Prochains rendez-vous</h2><table>'+U.slice(0,12).map(function(o){return '<tr><td>'+esc(fdate(o.d,{weekday:'short',day:'numeric',month:'short',year:'numeric'})+' '+ftime(o.d))+'</td><td>'+esc(o.r.titre)+'</td><td>'+esc(o.r.lieu||'')+'</td></tr>'}).join('')+'</table>';
+  if(S.contacts.length)h+='<h2>Équipe</h2><table>'+S.contacts.map(function(c){return '<tr><td>'+esc(c.nom)+'</td><td>'+esc(roleLabel(c))+'</td><td>'+esc(prettyIntl(c.pays,c.tel))+'</td><td>'+esc(c.email||'')+'</td></tr>'}).join('')+'</table>';
+  h+='<p class="foot">Informations déclarées par la patiente, à vérifier avec le dossier médical. Application « '+APP_NAME+' » · Pr Mamour GUEYE · mamour1.gueye@ucad.edu.sn</p>';
+  if(!standalone)return h;
+  return '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parcours d’AMP — '+esc(name)+'</title><style>body{font-family:Arial,sans-serif;max-width:820px;margin:20px auto;padding:0 16px;color:#111;line-height:1.4}h1{font-size:1.4em}h2{font-size:1.1em;border-bottom:1px solid #999;margin-top:1.4em}h3{font-size:1em;margin:1em 0 .3em}table{width:100%;border-collapse:collapse;margin-bottom:.5em}td,th{border:1px solid #bbb;padding:5px 7px;text-align:left;vertical-align:top;font-size:.92em}th{background:#f5eef2}.foot{margin-top:2em;font-size:.8em;color:#555}</style></head><body>'+h+'</body></html>';
+}
+function doPrint(){$('#fiche').innerHTML=ficheHTML(false);try{window.print()}catch(e){}}
+
+/* ---------- sauvegarde ---------- */
+function backupPayload(){var d=JSON.parse(JSON.stringify(S));delete d.notified;d.app=APP_ID;d.exportedAt=new Date().toISOString();return JSON.stringify(d,null,1)}
+function markBackup(){S.lastBackup=new Date().toISOString();save(false);rerender()}
+function doBackup(){
+  var data=backupPayload(), name=fileName('json');
+  shareFile(name,data,'application/json','Sauvegarde '+APP_NAME,'Fichier de sauvegarde. Gardez-le précieusement : il sert à restaurer vos données sur un nouveau téléphone.').then(function(ok){
+    if(ok===true){markBackup();toast('Sauvegarde envoyée')}
+    else if(ok==='abort'){}
+    else if(download(name,data,'application/json')){markBackup();toast('Fichier de sauvegarde téléchargé')}
+    else toast('La sauvegarde n’a pas pu être créée sur cet appareil');
+  });
+}
+var pendingImport=null;
+function onImportFile(file){
+  var rd=new FileReader();
+  rd.onload=function(){
+    try{var d=JSON.parse(rd.result);
+      if(d&&d.app==='mon-parcours-de-soins'){toast('Ce fichier vient de l’application de cancérologie, pas de l’AMP');return}
+      if(!d||typeof d!=='object'||!('patient' in d||'tentatives' in d))throw 0;
+      pendingImport=normalize(d);
+      var who=[pendingImport.patient.prenom,pendingImport.patient.nom].filter(Boolean).join(' ')||'sans nom';
+      var b=$('#import-confirm');b.hidden=false;
+      b.innerHTML='<span class="grow">Fichier de <b>'+esc(who)+'</b> : '+pendingImport.tentatives.length+' tentative(s), '+pendingImport.bilan.length+' examen(s), '+pendingImport.rappels.length+' rappel(s), '+pendingImport.contacts.length+' contact(s). Il remplacera les données actuelles de ce téléphone.</span><button class="btn btn-sm btn-primary" data-act="confirm-import">Restaurer</button><button class="btn btn-sm btn-ghost" data-act="cancel-import">Annuler</button>';
+    }catch(e){toast('Ce fichier n’est pas une sauvegarde valide')}
+  };
+  rd.readAsText(file);
+}
+function renderData(){
+  $('#app-link-card').hidden=!isHosted();
+  var lb=$('#last-backup');
+  lb.textContent=S.lastBackup?'Dernière sauvegarde : '+fdate(S.lastBackup):'Jamais sauvegardé';
+  lb.className='chip '+(S.lastBackup?'st-encours':'st-prevu');
+}
+
+/* ---------- formulaires ---------- */
+function fillSelects(){
+  var opts=COUNTRIES.map(function(c){return '<option value="'+c[0]+'">'+flag(c[0])+' '+esc(c[1])+' (+'+c[2]+')</option>'}).join('');
+  $$('select[data-countries]').forEach(function(s){s.innerHTML=opts;s.value='SN'});
+  $$('select[data-groups]').forEach(function(s){s.innerHTML='<option value="">Je ne sais pas</option>'+GROUPS.map(function(g){return '<option>'+g+'</option>'}).join('')});
+  $('#t-type').innerHTML=Object.keys(TYPES).map(function(k){return '<option value="'+k+'">'+TYPES[k]+'</option>'}).join('');
+  $('#t-res').innerHTML=Object.keys(RESULTS).map(function(k){return '<option value="'+k+'">'+esc(RESULTS[k])+'</option>'}).join('');
+  $('#r-cat').innerHTML=Object.keys(RCATS).map(function(k){return '<option value="'+k+'">'+RCATS[k]+'</option>'}).join('');
+  $('#c-role').innerHTML=ROLE_GROUPS.map(function(g){return '<optgroup label="'+esc(g[0])+'">'+g[1].map(function(r){return '<option>'+esc(r)+'</option>'}).join('')+'</optgroup>'}).join('');
+  $('#b-examen').innerHTML=EXAMS.map(function(g){return '<optgroup label="'+esc(g[0])+'">'+g[1].map(function(r){return '<option>'+esc(r)+'</option>'}).join('')+'</optgroup>'}).join('');
+}
+function applyTypeFields(){
+  var f=$('#f-tent'), ty=f.elements.type.value;
+  $$('[data-types]',f).forEach(function(el){el.hidden=ty!=='autre'&&el.dataset.types.split(' ').indexOf(ty)<0});
+  $('#t-debut-l').textContent=ty==='tec'?'Début de la préparation (J1)':'Début du traitement (J1)';
+}
+function openForm(dlgId,data){
+  var dlg=$('#'+dlgId), f=dlg.querySelector('form'); f.reset();
+  $$('input[type=hidden]',f).forEach(function(el){el.value=''});
+  $$('select[data-countries]',f).forEach(function(s){s.value='SN'});
+  if(data)Object.keys(data).forEach(function(k){var el=f.elements[k];if(!el||el.length&&!el.tagName)return;if(el.type==='checkbox')el.checked=!!data[k];else el.value=data[k]==null?'':data[k]});
+  if(dlgId==='dlg-contact')updatePreview();
+  if(dlgId==='dlg-tent')applyTypeFields();
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  setTimeout(function(){var first=f.querySelector('input:not([type=hidden]),select');if(first&&!('ontouchstart' in window))first.focus()},50);
+}
+function closeDlg(d){if(d.close)d.close();else d.removeAttribute('open')}
+function formData(f){var o={};$$('input,select,textarea',f).forEach(function(el){if(!el.name)return;o[el.name]=el.type==='checkbox'?el.checked:el.value.trim()});return o}
+function upsert(list,o){if(!o.id){o.id=uid();list.push(o);return o}for(var i=0;i<list.length;i++)if(list[i].id===o.id){Object.assign(list[i],o);return list[i]}list.push(o);return o}
+function find(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id)return list[i]}
+function remove(list,id){for(var i=0;i<list.length;i++)if(list[i].id===id){list.splice(i,1);return}}
+function updatePreview(){var f=$('#f-contact');var p=prettyIntl(f.elements.pays.value,f.elements.tel.value);$('#c-preview').textContent=p?'Numéro composé : '+p:'Saisissez le numéro tel que vous le composez localement.'}
+function nextNum(type){var n=0;S.tentatives.forEach(function(t){if(t.type===type)n=Math.max(n,+t.numero||0)});return String(n+1)}
+
+$('#f-profil').addEventListener('submit',function(e){e.preventDefault();S.patient=formData(this);save(true);closeDlg($('#dlg-profil'));toast('Identité enregistrée');route()});
+$('#f-bilan').addEventListener('submit',function(e){e.preventDefault();upsert(S.bilan,formData(this));save(true);closeDlg($('#dlg-bilan'));toast('Examen enregistré');route()});
+$('#f-tent').addEventListener('submit',function(e){e.preventDefault();var o=formData(this);var t=upsert(S.tentatives,o);normalize(S);syncKeyReminders(t);save(true);closeDlg($('#dlg-tent'));toast(t.autoRappels&&keyEvents(t).length?'Tentative enregistrée, rappels mis à jour':'Tentative enregistrée');route()});
+$('#f-tent').elements.type.addEventListener('change',function(){applyTypeFields();var f=$('#f-tent');if(!f.elements.id.value)f.elements.numero.value=nextNum(this.value)});
+$('#f-med').addEventListener('submit',function(e){e.preventDefault();var o=formData(this);var t=find(S.tentatives,o.tid);if(!t)return;delete o.tid;if(!o.id)o.faits={};var m=upsert(t.meds,o);if(!m.faits)m.faits={};syncMedReminder(t,m);save(true);closeDlg($('#dlg-med'));toast(m.rappelId?'Médicament enregistré, rappel quotidien créé':'Médicament enregistré');rerender()});
+$('#f-suivi').addEventListener('submit',function(e){e.preventDefault();var o=formData(this);var t=find(S.tentatives,o.tid);if(!t)return;delete o.tid;upsert(t.suivi,o);save(true);closeDlg($('#dlg-suivi'));toast('Contrôle enregistré');rerender()});
+$('#f-rappel').addEventListener('submit',function(e){e.preventDefault();var o=formData(this);var old=o.id&&find(S.rappels,o.id);if(old)o.fait=false;upsert(S.rappels,o);save(true);closeDlg($('#dlg-rappel'));toast('Rappel enregistré');route();
+  if(notifState()==='default')setTimeout(function(){toast('Activez les notifications ou ajoutez le rappel à l’agenda')},2900)});
+$('#f-contact').addEventListener('submit',function(e){e.preventDefault();var o=formData(this);if(o.urgence)S.contacts.forEach(function(c){c.urgence=false});upsert(S.contacts,o);save(true);closeDlg($('#dlg-contact'));toast('Contact enregistré');route()});
+$('#f-contact').addEventListener('input',updatePreview);
+$$('dialog').forEach(function(d){d.addEventListener('click',function(e){if(e.target===d)closeDlg(d)})});
+$('#import-file').addEventListener('change',function(){if(this.files&&this.files[0])onImportFile(this.files[0]);this.value=''});
+
+function armDelete(b,label,fn){if(b.dataset.armed){fn()}else{b.dataset.armed=1;b.textContent=label||'Confirmer la suppression';b.classList.add('btn-danger')}}
+var resetArmed=false,resetT;
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-close]');if(c){closeDlg(c.closest('dialog'));return}
+  var b=e.target.closest('[data-act]');if(!b)return;
+  var a=b.dataset.act,id=b.dataset.id,t,r,m;
+  switch(a){
+    case 'edit-profil':openForm('dlg-profil',S.patient);break;
+    case 'add-bilan':openForm('dlg-bilan',{date:today()});break;
+    case 'edit-bilan':openForm('dlg-bilan',find(S.bilan,id));break;
+    case 'del-bilan':armDelete(b,'Confirmer',function(){remove(S.bilan,id);save(true);route();toast('Examen supprimé')});break;
+    case 'add-tent':openForm('dlg-tent',{type:'icsi',numero:nextNum('icsi'),statut:'encours',debut:today(),autoRappels:true,lieu:S.patient.centre||''});break;
+    case 'edit-tent':openForm('dlg-tent',find(S.tentatives,id));break;
+    case 'del-tent':armDelete(b,'Confirmer : supprimer la tentative et ses rappels',function(){deleteTent(id);save(true);route();toast('Tentative supprimée')});break;
+    case 'add-med':t=find(S.tentatives,id);openForm('dlg-med',{tid:id,debut:(t&&t.debut&&t.debut>today()?t.debut:today()),heure:'20:00',rappel:true,voie:'sc'});$('#dlg-med .dlg-foot [data-act="del-med"]')&&0;setDelBtn('dlg-med',null);break;
+    case 'edit-med':t=find(S.tentatives,b.dataset.tid);m=t&&find(t.meds,id);if(m){var md=Object.assign({},m,{tid:t.id});md.rappel=!!m.rappelId;openForm('dlg-med',md);setDelBtn('dlg-med',{tid:t.id,id:m.id})}break;
+    case 'del-med':armDelete(b,'Confirmer',function(){t=find(S.tentatives,b.dataset.tid);m=t&&find(t.meds,id);if(m){removeRappel(m.rappelId);remove(t.meds,id);save(true)}closeDlg($('#dlg-med'));rerender();toast('Médicament supprimé')});break;
+    case 'med-day':t=find(S.tentatives,b.dataset.tid);m=t&&find(t.meds,id);if(m){var dd=b.dataset.day;if(!m.faits)m.faits={};if(m.faits[dd])delete m.faits[dd];else m.faits[dd]=new Date().toISOString();save(true);rerender()}break;
+    case 'med-done':t=find(S.tentatives,b.dataset.tid);m=t&&find(t.meds,id);if(m){var d=today();if(m.faits[d])delete m.faits[d];else m.faits[d]=new Date().toISOString();save(true);renderHome();if(m.faits[d])toast('Bravo, c’est noté')}break;
+    case 'add-suivi':openForm('dlg-suivi',{tid:id,date:today(),type:'both'});setDelBtn('dlg-suivi',null);break;
+    case 'edit-suivi':t=find(S.tentatives,b.dataset.tid);var s=t&&find(t.suivi,id);if(s){openForm('dlg-suivi',Object.assign({},s,{tid:t.id}));setDelBtn('dlg-suivi',{tid:t.id,id:s.id})}break;
+    case 'del-suivi':armDelete(b,'Confirmer',function(){t=find(S.tentatives,b.dataset.tid);if(t){remove(t.suivi,id);save(true)}closeDlg($('#dlg-suivi'));rerender();toast('Contrôle supprimé')});break;
+    case 'add-rappel':openForm('dlg-rappel',{date:today(),heure:'08:00',cat:'rdv'});break;
+    case 'edit-rappel':openForm('dlg-rappel',find(S.rappels,id));break;
+    case 'del-rappel':armDelete(b,'Confirmer',function(){remove(S.rappels,id);S.tentatives.forEach(function(t){Object.keys(t.autoR).forEach(function(k){if(t.autoR[k]===id)delete t.autoR[k]});t.meds.forEach(function(m){if(m.rappelId===id){delete m.rappelId;m.rappel=false}})});save(true);route();toast('Rappel supprimé')});break;
+    case 'done-rappel':r=find(S.rappels,id);r.fait=!r.fait;save(true);route();break;
+    case 'ics':r=find(S.rappels,id);var nm='rappel-'+r.titre.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.ics';
+      if(!download(nm,makeICS(r),'text/calendar'))toast('Ajout à l’agenda impossible sur cet appareil');else toast('Ouvrez le fichier pour l’ajouter à l’agenda');break;
+    case 'notif':if('Notification' in window)Notification.requestPermission().then(function(){renderNotifCard();checkDue()});break;
+    case 'add-contact':openForm('dlg-contact',null);break;
+    case 'edit-contact':openForm('dlg-contact',find(S.contacts,id));break;
+    case 'del-contact':armDelete(b,null,function(){remove(S.contacts,id);save(true);route();toast('Contact supprimé')});break;
+    case 'copy-num':var cc=find(S.contacts,id);copyText(prettyIntl(cc.pays,cc.tel),'Numéro copié');break;
+    case 'share-summary':shareSummary();break;
+    case 'show-summary':showSummary();break;
+    case 'copy-summary':copyText(summaryText(),'Résumé copié');break;
+    case 'print':doPrint();break;
+    case 'qr-summary':qrSummary();break;
+    case 'qr-app':try{openQR('Lien de l’application',qrSVG(appURL()),appURL())}catch(err){toast('QR code indisponible')}break;
+    case 'backup':doBackup();break;
+    case 'snooze-backup':S.snoozeUntil=Date.now()+3*DAY;save(false);route();break;
+    case 'confirm-import':if(pendingImport){S=pendingImport;S.notified={};S.lastBackup=S.lastBackup||new Date().toISOString();save(false);pendingImport=null;$('#import-confirm').hidden=true;toast('Données restaurées');location.hash='#accueil';route()}break;
+    case 'cancel-import':pendingImport=null;$('#import-confirm').hidden=true;break;
+    case 'reset':if(resetArmed){S=empty();save(false);resetArmed=false;b.textContent='Effacer tout';b.classList.remove('btn-danger');toast('Toutes les données ont été effacées');location.hash='#accueil';route()}
+      else{resetArmed=true;b.textContent='Confirmer : tout effacer';b.classList.add('btn-danger');clearTimeout(resetT);resetT=setTimeout(function(){resetArmed=false;b.textContent='Effacer tout';b.classList.remove('btn-danger')},6000)}break;
+    case 'demo':loadDemo();break;
+    case 'clear-demo':S=empty();save(false);route();break;
+  }
+});
+function setDelBtn(dlgId,ref){
+  var foot=$('#'+dlgId+' .dlg-foot'), old=foot.querySelector('.del');if(old)old.remove();
+  if(!ref)return;
+  var b=document.createElement('button');b.type='button';b.className='btn btn-ghost del';b.style.marginRight='auto';b.textContent='Supprimer';
+  b.dataset.act=dlgId==='dlg-med'?'del-med':'del-suivi';b.dataset.tid=ref.tid;b.dataset.id=ref.id;foot.insertBefore(b,foot.firstChild);
+}
+window.addEventListener('beforeprint',function(){$('#fiche').innerHTML=ficheHTML(false)});
+
+/* ---------- QR code ---------- */
+function qrSVG(text){
+  if(typeof qrcode!=='function')throw new Error('lib');
+  qrcode.stringToBytes=qrcode.stringToBytesFuncs['UTF-8'];
+  var q=qrcode(0,'L');q.addData(text,'Byte');q.make();
+  return q.createSvgTag({cellSize:4,margin:4,scalable:true});
+}
+function compactSummary(level,phones){
+  var p=S.patient,L=[],d=function(s){var x=pd(s);return x?x.toLocaleDateString('fr-FR'):''};
+  L.push('PARCOURS AMP - '+(patientName()||'Patiente')+(p.naissance?', née le '+d(p.naissance)+' ('+age(p.naissance)+' ans)':''));
+  if(partnerName())L.push('Conjoint : '+partnerName()+(p.cNaissance?', '+age(p.cNaissance)+' ans':''));
+  var c=[];if(p.depuis)c.push('Désir depuis '+p.depuis);if(p.indication)c.push('Indication : '+p.indication);if(p.centre)c.push(p.centre+(p.dossier?', dossier '+p.dossier:''));if(c.length)L.push(c.join(' | '));
+  var m=[];if(p.groupe)m.push('Gr. '+p.groupe);if(p.allergies)m.push('Allergies : '+p.allergies);if(level<2&&p.antecedents)m.push('ATCD : '+p.antecedents);if(m.length)L.push(m.join(' | '));
+  if(level<3&&S.bilan.length){L.push('BILAN');S.bilan.forEach(function(b){if(b.resultat)L.push('- '+(b.qui==='homme'?'H ':b.qui==='couple'?'':'F ')+examLabel(b)+' : '+b.resultat)})}
+  var T=S.tentatives.slice().sort(function(a,b){return (a.debut||'').localeCompare(b.debut||'')});
+  if(T.length){L.push('TENTATIVES');T.forEach(function(t){var x='- '+tTitle(t)+(t.debut?' '+d(t.debut):'')+(t.protocole&&level<2?', '+t.protocole:'');var lab=[t.ovocytes?t.ovocytes+' ovo':'',t.embryons?t.embryons+' emb':'',t.transferes?t.transferes+' transf'+(t.stade?' '+t.stade.split(' ')[0]:''):'',t.congeles?t.congeles+' congel':''].filter(Boolean);if(lab.length)x+=' : '+lab.join(', ');if(t.resultat)x+=' -> '+RESULTS[t.resultat]+(t.hcg?' ('+t.hcg+')':'');L.push(x)})}
+  var st=embryoStock();if(st)L.push('Embryons congelés restants : '+st.left);
+  if(level<2){var U=upcoming(30).filter(function(o){return o.r.rep==='none'||!o.r.rep}).slice(0,4);if(U.length){L.push('RDV');U.forEach(function(o){L.push('- '+o.d.toLocaleDateString('fr-FR')+' '+ftime(o.d)+' : '+o.r.titre)})}}
+  if(level<4&&S.contacts.length){L.push('ÉQUIPE');S.contacts.slice(0,level<3?6:2).forEach(function(c){L.push('- '+c.nom+(roleLabel(c)?' ('+roleLabel(c)+')':'')+(phones?' : '+prettyIntl(c.pays,c.tel):''))})}
+  L.push('Infos déclarées par la patiente.');
+  return L.join('\n');
+}
+function openQR(title,svg,cap){
+  $('#dlg-qr-t').textContent=title;$('#qr-box').innerHTML=svg;$('#qr-cap').textContent=cap;
+  var d=$('#dlg-qr');if(d.showModal)d.showModal();else d.setAttribute('open','');
+}
+/* QR du résumé : lien vers l'app avec le résumé compressé dans le fragment (#resume=…).
+   Le fragment n'est jamais envoyé au serveur. Sans hébergement https, repli sur un QR texte sans numéros de téléphone. */
+function b64u(bytes){var s='';for(var i=0;i<bytes.length;i++)s+=String.fromCharCode(bytes[i]);return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(str){var s=atob(str.replace(/-/g,'+').replace(/_/g,'/'));var b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
+function packText(t){
+  var data=new TextEncoder().encode(t);
+  if(window.CompressionStream){try{return new Response(new Blob([data]).stream().pipeThrough(new CompressionStream('deflate'))).arrayBuffer().then(function(b){return 'z'+b64u(new Uint8Array(b))},function(){return 'u'+b64u(data)})}catch(e){}}
+  return Promise.resolve('u'+b64u(data));
+}
+function unpackText(code){
+  var kind=code.charAt(0),bytes=unb64u(code.slice(1));
+  if(kind==='u')return Promise.resolve(new TextDecoder().decode(bytes));
+  if(kind==='z'&&window.DecompressionStream)return new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'))).text();
+  return Promise.reject(new Error('format'));
+}
+function qrSummary(){
+  if(typeof qrcode!=='function'){toast('QR code indisponible : vérifiez la connexion puis réessayez');return}
+  if(isHosted()){
+    var tryLv=function(lv){
+      if(lv>4){qrText();return}
+      packText(compactSummary(lv,true)).then(function(code){
+        var url=appURL()+'#resume='+code;
+        try{var svg=qrSVG(url)}catch(e){tryLv(lv+1);return}
+        openQR('Résumé en QR code',svg,'Le médecin scanne ce code avec l’appareil photo de son téléphone et touche le lien : le résumé s’ouvre dans son navigateur. Le résumé est contenu dans le code lui-même : il n’est envoyé à aucun serveur ni enregistré sur son téléphone.'+(lv>1?' Version abrégée : partagez aussi le résumé complet par mail ou WhatsApp.':''));
+      });
+    };
+    tryLv(1);return;
+  }
+  qrText();
+}
+function qrText(){
+  for(var lv=1;lv<5;lv++){
+    try{var svg=qrSVG(compactSummary(lv,false));
+      openQR('Résumé en QR code',svg,'Le médecin scanne ce code avec l’appareil photo de son téléphone : le résumé s’affiche en texte, sans connexion internet. Les numéros de téléphone n’y figurent pas, sinon l’appareil photo ne proposerait que d’appeler.'+(lv>1?' Version abrégée : partagez aussi le résumé complet par mail ou WhatsApp.':''));return;
+    }catch(e){if(e&&e.message==='lib'){toast('QR code indisponible : vérifiez la connexion puis réessayez');return}}
+  }
+  toast('Résumé trop long pour un QR code : utilisez Partager le résumé');
+}
+function showReceived(code){
+  var v=$('#v-resume');
+  $$('.view[data-view]').forEach(function(x){x.hidden=x!==v});
+  $$('.tab').forEach(function(t){t.removeAttribute('aria-current')});
+  v.innerHTML='<div class="card"><h1>Résumé partagé par une patiente</h1><p class="muted small">Lecture seule. Ces informations ne sont pas enregistrées sur ce téléphone et ne modifient pas vos propres données.</p><pre class="sumbox" id="recv-text">Chargement…</pre><div class="row"><button class="btn btn-primary" id="recv-copy">Copier le texte</button><a class="btn" href="#accueil">Fermer</a></div></div>';
+  unpackText(code).then(function(t){$('#recv-text').textContent=t;$('#recv-copy').onclick=function(){copyText(t,'Résumé copié')}},function(){$('#recv-text').textContent='Ce résumé ne peut pas être lu sur ce navigateur. Mettez le navigateur à jour, ou demandez à la patiente de vous l’envoyer par WhatsApp ou par mail.'});
+  window.scrollTo(0,0);
+}
+function appURL(){return location.origin+location.pathname}
+function isHosted(){return location.protocol==='https:'&&!/claude|anthropic|usercontent/.test(location.hostname)}
+
+/* ---------- exemple ---------- */
+function loadDemo(){
+  var n=new Date(), d=function(k){return iso(new Date(n.getTime()+k*DAY))};
+  S=empty();S.demo=true;
+  S.patient={prenom:'Fatou',nom:'Sarr (exemple)',naissance:'1990-06-15',groupe:'A+',telPays:'SN',tel:'77 000 00 00',adresse:'Dakar, Sacré-Cœur',allergies:'Aucune connue',cycle:'Réguliers, 30 jours',grossesses:'Aucune grossesse',antecedents:'Infection génitale traitée en 2019',medicaments:'Acide folique 0,4 mg par jour',
+    depuis:'2021',typeInf:'primaire',indication:'Trompe droite bouchée et cause masculine modérée',centre:'Centre d’AMP (exemple), Dakar',dossier:'AMP-0000',
+    cPrenom:'Ibrahima',cNom:'Sarr (exemple)',cNaissance:'1985-02-03',cGroupe:'O+',cTelPays:'SN',cTel:'76 000 00 00',cAntecedents:'Aucun'};
+  S.bilan=[
+    {id:uid(),qui:'femme',examen:'AMH (réserve ovarienne)',precision:'',date:d(-120),resultat:'2,1 ng/mL',notes:'Réserve correcte pour l’âge'},
+    {id:uid(),qui:'femme',examen:'Échographie pelvienne (compte des follicules)',precision:'',date:d(-118),resultat:'14 follicules au total, utérus normal',notes:''},
+    {id:uid(),qui:'femme',examen:'Hystérosalpingographie',precision:'',date:d(-110),resultat:'Trompe droite bouchée, trompe gauche perméable',notes:''},
+    {id:uid(),qui:'homme',examen:'Spermogramme',precision:'',date:d(-115),resultat:'Oligo-asthénozoospermie modérée',notes:'À refaire après 3 mois sans tabac'},
+    {id:uid(),qui:'couple',examen:'Sérologie VIH',precision:'',date:d(-112),resultat:'Négatives pour les deux',notes:''},
+    {id:uid(),qui:'couple',examen:'Sérologie hépatite B',precision:'',date:d(-112),resultat:'Négatives pour les deux',notes:''}
+  ];
+  var t1={id:uid(),type:'iiu',numero:'1',statut:'termine',debut:d(-80),protocole:'Stimulation légère',lieu:'Centre d’AMP (exemple)',medecin:'Dr Exemple',declDate:d(-70),declHeure:'21:00',insDate:d(-68),insHeure:'09:00',testDate:d(-54),hcg:'< 2 UI/L',resultat:'negatif',sperme:'Frais du conjoint',notes:'',meds:[],suivi:[],autoR:{},autoRappels:false};
+  var t2={id:uid(),type:'icsi',numero:'1',statut:'encours',debut:d(-8),protocole:'Antagoniste',lieu:'Centre d’AMP (exemple)',medecin:'Dr Exemple',declDate:d(2),declHeure:'22:00',ponDate:d(4),ponHeure:'08:30',trDate:d(9),trHeure:'10:00',testDate:d(20),autoRappels:true,sperme:'Frais du conjoint',resultat:'attente',notes:'Poids ce matin : 64 kg.',
+    meds:[
+      {id:uid(),nom:'Gonal-f (follitropine alfa)',dose:'225 UI',voie:'sc',heure:'21:00',debut:d(-8),fin:d(1),rappel:true,notes:'Garder au réfrigérateur',faits:{}},
+      {id:uid(),nom:'Orgalutran (ganirélix)',dose:'0,25 mg',voie:'sc',heure:'08:00',debut:d(-3),fin:d(2),rappel:true,notes:'',faits:{}},
+      {id:uid(),nom:'Utrogestan (progestérone)',dose:'200 mg × 3 par jour',voie:'vag',heure:'08:00',debut:d(4),fin:d(20),rappel:true,notes:'À partir du soir de la ponction',faits:{}}
+    ],
+    suivi:[
+      {id:uid(),date:d(-3),type:'both',follicules:'droit : 10, 11, 12 · gauche : 10, 12',endometre:'7',e2:'420 pg/mL',lh:'4,1 UI/L',p4:'0,5 ng/mL',consigne:'Continuer Gonal-f 225, commencer Orgalutran demain matin',notes:''},
+      {id:uid(),date:d(-1),type:'both',follicules:'droit : 14, 15, 16, 17 · gauche : 13, 15, 16',endometre:'9',e2:'1150 pg/mL',lh:'2,8 UI/L',p4:'0,7 ng/mL',consigne:'Même traitement, contrôle dans 2 jours',notes:''}
+    ]};
+  for(var k=-8;k<0;k++)t2.meds[0].faits[d(k)]=1;
+  for(var k2=-3;k2<0;k2++)t2.meds[1].faits[d(k2)]=1;
+  S.tentatives=[t1,t2];
+  syncKeyReminders(t2);t2.meds.forEach(function(m){syncMedReminder(t2,m)});
+  S.rappels.push({id:uid(),titre:'Échographie et prise de sang de contrôle',cat:'controle',rep:'none',date:d(1),heure:'08:00',fin:'',avance:'1440',lieu:'Centre d’AMP (exemple)',notes:'Venir le matin, pas besoin d’être à jeun'});
+  S.contacts=[
+    {id:uid(),nom:'Sage-femme de coordination',role:'Sage-femme',precision:'Centre d’AMP',pays:'SN',tel:'77 000 00 01',wa:true,email:'',horaires:'Tous les jours, 8 h – 18 h',urgence:true},
+    {id:uid(),nom:'Dr Exemple',role:'Gynécologue AMP / médecin de la reproduction',precision:'',pays:'SN',tel:'33 800 00 00',wa:false,email:'',horaires:'Consultation le mardi',urgence:false},
+    {id:uid(),nom:'Laboratoire de FIV',role:'Biologiste de la reproduction',precision:'',pays:'SN',tel:'78 000 00 02',wa:true,email:'',horaires:'Appeler la veille de la ponction',urgence:false},
+    {id:uid(),nom:'Psychologue',role:'Psychologue',precision:'',pays:'SN',tel:'70 000 00 03',wa:true,email:'',horaires:'Sur rendez-vous',urgence:false}
+  ];
+  save(false);location.hash='#accueil';route();toast('Exemple chargé');
+}
+
+/* ---------- démarrage ---------- */
+fillSelects();
+route();
+checkDue(); setInterval(checkDue,30000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden){checkDue();rerender()}});
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&window.self===window.top&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}
+})();
+</script>
+</body>
+</html>
